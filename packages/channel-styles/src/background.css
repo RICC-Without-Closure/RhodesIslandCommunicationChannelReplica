@@ -1,0 +1,63 @@
+:where(.ricc-root) .background {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #bababa;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.21), transparent);
+}
+:where(.ricc-root) .static-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: #bababa;
+}
+:where(.ricc-root) .webgl-background {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+:where(.ricc-root) .webgl-background.ready {
+  opacity: 1;
+  background: #bababa;
+}
+:where(.ricc-root) .webgl-background canvas {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+:where(.ricc-root) .webgl-background.ready::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.21),
+    rgba(0, 0, 0, 0.165) 30%,
+    rgba(0, 0, 0, 0.075) 60%,
+    transparent
+  );
+}
+:where(.ricc-root) .background-orbit,
+:where(.ricc-root) .background-starburst {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+:where(.ricc-root) .background-orbit {
+  width: calc(33.75 * var(--ricc-unit, 16px));
+  top: calc(39.3125 * var(--ricc-unit, 16px));
+  left: calc(50% + calc(9.6875 * var(--ricc-unit, 16px)));
+}
+:where(.ricc-root) .background-starburst {
+  width: calc(30.0625 * var(--ricc-unit, 16px));
+  top: calc(4.75 * var(--ricc-unit, 16px));
+  left: calc(50% - calc(66.8125 * var(--ricc-unit, 16px)));
+}

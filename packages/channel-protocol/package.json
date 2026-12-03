@@ -1,0 +1,12 @@
+{
+  "name": "@ricc-replica/channel-protocol",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false
+}

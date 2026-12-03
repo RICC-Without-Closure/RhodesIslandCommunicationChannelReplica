@@ -1,0 +1,14 @@
+{
+  "name": "@ricc-replica/channel-styles",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./*.css": {
+      "types": "./src/*.d.css.ts",
+      "default": "./src/*.css"
+    }
+  }
+}

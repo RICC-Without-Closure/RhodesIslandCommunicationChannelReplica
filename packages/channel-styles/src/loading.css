@@ -1,0 +1,330 @@
+:where(.ricc-root) .startup-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  opacity: 1;
+  overflow: hidden;
+  transition: opacity 1s cubic-bezier(0.5, 0, 0, 1);
+}
+:where(.ricc-root) .startup-loading.is-leaving {
+  opacity: 0;
+}
+:where(.ricc-root) .startup-error {
+  position: absolute;
+  top: 50%;
+  right: calc(3 * var(--ricc-unit, 16px));
+  left: calc(3 * var(--ricc-unit, 16px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-50%);
+  text-align: center;
+}
+:where(.ricc-root) .startup-error-art {
+  width: calc(31.25 * var(--ricc-unit, 16px));
+  max-width: 100%;
+  height: auto;
+}
+:where(.ricc-root) .startup-error-message {
+  margin-top: calc(1.75 * var(--ricc-unit, 16px));
+}
+:where(.ricc-root) .startup-meter {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+}
+:where(.ricc-root) .startup-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 calc(2.25 * var(--ricc-unit, 16px))
+    calc(0.875 * var(--ricc-unit, 16px)) calc(3 * var(--ricc-unit, 16px));
+  font-family: var(--font-display, "TeX Gyre Heros"), sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  color: #29ddd7;
+}
+:where(.ricc-root) .startup-labels span:first-child {
+  margin-bottom: calc(1 * var(--ricc-unit, 16px));
+  font-size: calc(10.625 * var(--ricc-unit, 16px));
+}
+:where(.ricc-root) .startup-labels span:last-child {
+  font-size: calc(13.5 * var(--ricc-unit, 16px));
+}
+:where(.ricc-root) .startup-track {
+  width: 100%;
+  height: calc(0.5 * var(--ricc-unit, 16px));
+  overflow: hidden;
+}
+:where(.ricc-root) .startup-track span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #29ddd7;
+  transform-origin: left;
+}
+:where(.ricc-root) .feed-item[data-entry-state="pending"] .post-card {
+  opacity: 0;
+  pointer-events: none;
+}
+:where(.ricc-root)
+  .feed-item[data-entry-state="entering"][data-entry-side="left"]
+  .post-card {
+  transform-origin: top left;
+  animation: channel-enter-left 0.6s linear both;
+}
+:where(.ricc-root)
+  .feed-item[data-entry-state="entering"][data-entry-side="right"]
+  .post-card {
+  transform-origin: top right;
+  animation: channel-enter-right 0.6s linear both;
+}
+:where(.ricc-root) .feed-item[data-entry-state="fading"] .post-card {
+  animation: channel-entry-fade 0.2s linear both;
+}
+@keyframes channel-entry-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes channel-enter-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-15%) rotate(4deg);
+  }
+  25% {
+    opacity: 0.4375;
+    transform: translateX(-4.7461%) rotate(1.5243deg);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translateX(-0.9375%) rotate(0.3431deg);
+  }
+  75% {
+    opacity: 0.9375;
+    transform: translateX(-0.0586%) rotate(0.0232deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes channel-enter-right {
+  0% {
+    opacity: 0;
+    transform: translateX(15%) rotate(-4deg);
+  }
+  25% {
+    opacity: 0.4375;
+    transform: translateX(4.7461%) rotate(-1.5243deg);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translateX(0.9375%) rotate(-0.3431deg);
+  }
+  75% {
+    opacity: 0.9375;
+    transform: translateX(0.0586%) rotate(-0.0232deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+:where(.ricc-root) .refresh-indicator {
+  position: absolute;
+  z-index: 5;
+  top: calc(2.875 * var(--ricc-unit, 16px));
+  left: 50%;
+  height: calc(5.25 * var(--ricc-unit, 16px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+:where(.ricc-root) .feed-scroll[data-pull-dragging],
+:where(.ricc-root) .feed-scroll[data-pull-dragging] * {
+  cursor: grabbing;
+  user-select: none;
+}
+:where(.ricc-root) .refresh-spinner {
+  display: block;
+  width: calc(5 * var(--ricc-unit, 16px));
+  height: calc(5 * var(--ricc-unit, 16px));
+  position: relative;
+}
+:where(.ricc-root) .refresh-spinner > span {
+  position: absolute;
+  width: 400%;
+  height: 400%;
+  top: -150%;
+  left: -150%;
+  animation: channel-spin 0.7s linear infinite;
+}
+:where(.ricc-root) .refresh-spinner img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  transform: scale(0.5);
+}
+:where(.ricc-root) .spinner-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: calc(1 * var(--ricc-unit, 16px)) solid #e4ffff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  transform: scale(0.5);
+}
+@keyframes channel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+:where(.ricc-root) .refresh-feedback {
+  position: fixed;
+  z-index: 140;
+  top: calc(8.625 * var(--ricc-unit, 16px));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 calc(1.5 * var(--ricc-unit, 16px));
+  pointer-events: none;
+}
+:where(.ricc-root) .refresh-capsule {
+  display: flex;
+  align-items: center;
+  min-height: calc(6.125 * var(--ricc-unit, 16px));
+  max-width: 100%;
+  padding: calc(0.875 * var(--ricc-unit, 16px))
+    calc(2.5 * var(--ricc-unit, 16px)) calc(0.875 * var(--ricc-unit, 16px))
+    calc(0.875 * var(--ricc-unit, 16px));
+  border-radius: calc(62.4375 * var(--ricc-unit, 16px));
+  background: #fff;
+  color: #262626;
+  font: 500 calc(1.6875 * var(--ricc-unit, 16px))/1.2 var(--body);
+  letter-spacing: calc(0.00781 * var(--ricc-unit, 16px));
+  box-shadow:
+    0 0 0 calc(0.4375 * var(--ricc-unit, 16px)) #99e2e0,
+    0 0 0 calc(0.5 * var(--ricc-unit, 16px)) #99e2e0b3,
+    0 0 calc(1.125 * var(--ricc-unit, 16px))
+      calc(0.875 * var(--ricc-unit, 16px)) #99e2e0fa,
+    0 0 calc(2.375 * var(--ricc-unit, 16px))
+      calc(0.875 * var(--ricc-unit, 16px)) #99e2e0cc,
+    0 0 calc(4 * var(--ricc-unit, 16px)) calc(1.25 * var(--ricc-unit, 16px))
+      #99e2e066;
+  animation: channel-refresh-feedback 3s both;
+}
+:where(.ricc-root) .refresh-logo {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  width: calc(4.375 * var(--ricc-unit, 16px));
+  height: calc(4.375 * var(--ricc-unit, 16px));
+  border-radius: 50%;
+  background: #29ddd7;
+}
+:where(.ricc-root) .refresh-logo img {
+  width: calc(2.3125 * var(--ricc-unit, 16px));
+  height: auto;
+  filter: brightness(0);
+}
+:where(.ricc-root) .refresh-capsule > span:last-of-type:not(.sr-only),
+:where(.ricc-root) .refresh-capsule > .refresh-authors + span {
+  margin-left: calc(1.1875 * var(--ricc-unit, 16px));
+}
+:where(.ricc-root)
+  .refresh-capsule
+  > .refresh-logo
+  + span:not(.refresh-authors) {
+  margin-left: calc(1.1875 * var(--ricc-unit, 16px));
+}
+:where(.ricc-root) .refresh-authors {
+  display: flex;
+  margin-left: calc(-2.625 * var(--ricc-unit, 16px));
+}
+:where(.ricc-root) .refresh-authors img {
+  width: calc(4.375 * var(--ricc-unit, 16px));
+  height: calc(4.375 * var(--ricc-unit, 16px));
+  border-radius: 50%;
+  object-fit: cover;
+}
+:where(.ricc-root) .is-failed .refresh-capsule {
+  box-shadow: none;
+  background: #333e;
+  color: #fff;
+}
+:where(.ricc-root) .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@keyframes channel-refresh-feedback {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(-0.75 * var(--ricc-unit, 16px)));
+  }
+  8%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(-0.375 * var(--ricc-unit, 16px)));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.ricc-root) .refresh-spinner > span {
+    animation: none;
+  }
+  :where(.ricc-root) .feed-item[data-entry-state] .post-card {
+    animation: none;
+  }
+  :where(.ricc-root) .feed-item[data-entry-state="pending"] .post-card {
+    opacity: 1;
+  }
+  :where(.ricc-root) .refresh-capsule {
+    animation: none;
+  }
+}
+
+/* Completion blink: stepped opacity flash when the counter reaches 100,
+   matching the official step-end animation. */
+@keyframes startup-value-blink {
+  0%,
+  25%,
+  50%,
+  75% {
+    opacity: 0;
+  }
+  8.333%,
+  33.333%,
+  58.333%,
+  83.333%,
+  100% {
+    opacity: 1;
+  }
+}
+:where(.ricc-root) .startup-value-blink {
+  animation: startup-value-blink 0.36s step-end 0.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.ricc-root) .startup-value-blink {
+    animation: none;
+  }
+}
