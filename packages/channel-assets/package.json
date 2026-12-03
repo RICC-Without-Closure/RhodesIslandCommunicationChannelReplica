@@ -1,0 +1,13 @@
+{
+  "name": "@ricc-replica/channel-assets",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./assets/*": "./assets/*"
+  },
+  "sideEffects": false
+}
