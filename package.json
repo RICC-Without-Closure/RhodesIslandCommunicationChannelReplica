@@ -1,0 +1,42 @@
+{
+  "name": "@ricc-wc/rhodes-island-communication-channel-replica",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "scripts": {
+    "dev": "pnpm prepare:fonts && pnpm build:packages && pnpm --filter @ricc-replica/replica dev",
+    "build": "pnpm prepare:fonts && pnpm build:packages && pnpm --filter @ricc-replica/replica build && node tools/resources/copy-notices.mjs && node tools/resources/npm-licenses.mjs",
+    "build:packages": "node tools/build-packages.mjs",
+    "prepare:fonts": "node tools/resources/fonts.mjs",
+    "typecheck": "pnpm build:packages && tsc --noEmit -p apps/replica/tsconfig.json",
+    "lint": "eslint .",
+    "test": "pnpm build:packages && node --import tsx --test tests/*.test.ts",
+    "test:e2e": "pnpm build && playwright test",
+    "check:boundaries": "node tools/checks/boundaries.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7",
+    "@types/three": "0.183.1",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "postcss": "8.5.34",
+    "prettier": "3.7.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "@ricc-replica/channel-protocol": "workspace:*",
+    "@ricc-replica/channel-assets": "workspace:*",
+    "@ricc-replica/channel-react": "workspace:*",
+    "@ricc-replica/background-threejs": "workspace:*",
+    "@ricc-replica/music-webgl": "workspace:*"
+  }
+}
