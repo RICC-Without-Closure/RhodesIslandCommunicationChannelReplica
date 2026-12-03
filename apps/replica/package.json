@@ -1,0 +1,27 @@
+{
+  "name": "@ricc-replica/replica",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 8795 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "@ricc-replica/channel-react": "workspace:*",
+    "@ricc-replica/channel-assets": "workspace:*",
+    "@ricc-replica/channel-styles": "workspace:*",
+    "@ricc-replica/channel-protocol": "workspace:*",
+    "@ricc-replica/background-threejs": "workspace:*",
+    "@fontsource/noto-sans-sc": "5.3.1",
+    "@fontsource/source-code-pro": "5.3.1",
+    "@ricc-wc/arknights-emojis-stickers-icons": "https://codeload.github.com/RICC-Without-Closure/arknights-emojis-stickers-icons/tar.gz/c3c63be58abb3eb8b12e945dae40a028fbec09a2",
+    "@ricc-replica/channel-text": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.1"
+  }
+}

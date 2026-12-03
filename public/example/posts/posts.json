@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "categories": [],
+  "posts": [
+    {
+      "id": "demo-amiya-birds",
+      "type": "pic",
+      "content": "遇到了几只白鸟，不知不觉就在那里站了好久。[c=#5e5e5e]@博士[/c] 也记得偶尔放下工作，出来吹吹风哦！:Jgyu:",
+      "coverAspectRatio": 1.4143646408839778,
+      "assets": [
+        {
+          "type": "image",
+          "url": "pic/Aimiya-from-yuanyang-qq-942359182-watermark.png",
+          "width": 1280,
+          "height": 905
+        }
+      ],
+      "author": {
+        "name": "阿米娅",
+        "avatar": "avater/amiya-example.png"
+      },
+      "displayParams": {
+        "authorNameColor": null,
+        "detailAuthorNameColor": null
+      },
+      "likedBy": [],
+      "categories": []
+    },
+    {
+      "id": "demo-endou-suzuran-walk",
+      "type": "pic",
+      "content": "丽萨的爸爸寄来了几件衣服，今天总算有机会穿出门了。\n\n本来只是陪她赏花，倒是拍了不少照片。呵，回头也给她爸爸寄一份吧，他那上网也麻烦。:nxsY:",
+      "coverAspectRatio": 0.7243916242218449,
+      "assets": [
+        {
+          "type": "image",
+          "url": "pic/Suzuran-from-yuanyang-qq-942359182-watermark.png",
+          "width": 1280,
+          "height": 1767
+        }
+      ],
+      "author": {
+        "name": "忍冬",
+        "avatar": "avater/vulpis-example.png"
+      },
+      "displayParams": {
+        "authorNameColor": null,
+        "detailAuthorNameColor": null
+      },
+      "likedBy": [],
+      "categories": []
+    },
+    {
+      "id": "demo-xi-painting",
+      "type": "pic",
+      "content": "窗外花开得尚可，难得有几分作画的兴致。至于何时画完……莫问。:Tv9L:",
+      "coverAspectRatio": 0.6887645286267757,
+      "assets": [
+        {
+          "type": "image",
+          "url": "pic/Xi-from-yuanyang-qq-942359182-watermark.jpg",
+          "width": 1600,
+          "height": 2323
+        }
+      ],
+      "author": {
+        "name": "夕",
+        "avatar": "avater/xi-example.png"
+      },
+      "displayParams": {
+        "authorNameColor": null,
+        "detailAuthorNameColor": null
+      },
+      "likedBy": [],
+      "categories": []
+    },
+    {
+      "id": "demo-eyjafjalla-delete-request",
+      "type": "text",
+      "title": "Rhodes Island",
+      "content": "非常抱歉……刚才是多利先生的小羊在键盘上乱跑。我好像没有找到删除动态的按钮……可露希尔小姐，如果您看到了，可以麻烦您帮我删除一下吗？",
+      "coverUrl": null,
+      "coverAspectRatio": 1.455795677799607,
+      "coverParams": {
+        "type": "text",
+        "coordinateText": "Rhodes Island",
+        "backgroundUrl": null,
+        "gradientColor": "#23c7c9",
+        "textColor": "#ffffff",
+        "fontSize": 45,
+        "maskRange": 94,
+        "maskOpacity": 100,
+        "backgroundBlur": 0
+      },
+      "assets": [],
+      "author": {
+        "name": "艾雅法拉",
+        "avatar": "avater/eyjafjalla-example.png"
+      },
+      "displayParams": {
+        "authorNameColor": null,
+        "detailAuthorNameColor": null
+      },
+      "likedBy": [],
+      "categories": []
+    },
+    {
+      "id": "demo-eyjafjalla-keyboard-accident",
+      "type": "text",
+      "title": "Rhodes Island",
+      "content": "ghjjjjjjjjjkkkkkkklo；；；；，，……咩nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+      "coverUrl": null,
+      "coverAspectRatio": 1.455795677799607,
+      "coverParams": {
+        "type": "text",
+        "coordinateText": "Rhodes Island",
+        "backgroundUrl": null,
+        "gradientColor": "#23c7c9",
+        "textColor": "#ffffff",
+        "fontSize": 45,
+        "maskRange": 94,
+        "maskOpacity": 100,
+        "backgroundBlur": 0
+      },
+      "assets": [],
+      "author": {
+        "name": "艾雅法拉",
+        "avatar": "avater/eyjafjalla-example.png"
+      },
+      "displayParams": {
+        "authorNameColor": null,
+        "detailAuthorNameColor": null
+      },
+      "likedBy": [],
+      "categories": []
+    },
+    {
+      "id": "demo-example-tone",
+      "type": "music",
+      "content": "两秒测试音，用于演示音乐帖管线。",
+      "coverAspectRatio": 1,
+      "assets": [
+        {
+          "type": "music",
+          "url": "voice/tone.wav",
+          "name": "???"
+        }
+      ],
+      "author": {
+        "name": "整合运动（雾）",
+        "avatar": "avater/demo.svg"
+      },
+      "displayParams": {
+        "authorNameColor": null,
+        "detailAuthorNameColor": null
+      },
+      "likedBy": [],
+      "categories": [],
+      "title": "???"
+    }
+  ]
+}
