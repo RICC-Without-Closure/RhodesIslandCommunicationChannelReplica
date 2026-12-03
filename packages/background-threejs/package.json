@@ -1,0 +1,16 @@
+{
+  "name": "@ricc-replica/background-threejs",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@ricc-replica/channel-assets": "workspace:*",
+    "three": "0.187.0"
+  }
+}

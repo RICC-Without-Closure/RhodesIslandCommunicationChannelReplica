@@ -1,0 +1,28 @@
+{
+  "name": "@ricc-replica/channel-react",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@ricc-replica/channel-assets": "workspace:*",
+    "@ricc-replica/channel-protocol": "workspace:*",
+    "@ricc-replica/music-webgl": "workspace:*",
+    "@ricc-replica/channel-audio": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1 || ^19.0.0",
+    "react-dom": "^18.3.1 || ^19.0.0"
+  },
+  "devDependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7"
+  }
+}

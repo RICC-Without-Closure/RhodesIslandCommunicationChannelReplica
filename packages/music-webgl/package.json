@@ -1,0 +1,15 @@
+{
+  "name": "@ricc-replica/music-webgl",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@ricc-replica/channel-protocol": "workspace:*"
+  }
+}
