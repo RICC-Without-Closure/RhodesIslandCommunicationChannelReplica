@@ -1,0 +1,23 @@
+name: "缺陷 / Bug"
+description: "普通缺陷、兼容与文档问题 / Bugs, compatibility and documentation"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可以使用中文或英文，推荐使用 simple English。
+        You can write in Chinese or English. Simple English is recommended.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "复现步骤 / Reproduction"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "环境 / Environment"
+      description: "浏览器、系统、Node 和 pnpm 版本 / Browser, OS, Node and pnpm versions"
+  - type: textarea
+    id: expected
+    attributes:
+      label: "预期与实际 / Expected and actual"

@@ -1,0 +1,29 @@
+name: "权利与来源 / Rights and source"
+description: "素材权利、来源、许可或声明问题 / Asset rights, source, license or notice issues"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可以使用中文或英文，推荐使用 simple English。
+        You can write in Chinese or English. Simple English is recommended.
+        不要上传无权分发的文件。请描述来源和位置即可。
+        Do not upload files that you have no right to redistribute. Describe the source and location instead.
+  - type: textarea
+    id: location
+    attributes:
+      label: "位置 / Location"
+      description: "文件、文档、依赖或发布位置 / File, document, dependency or distribution location"
+    validations:
+      required: true
+  - type: textarea
+    id: concern
+    attributes:
+      label: "问题 / Concern"
+      description: "权利、来源或许可问题是什么 / What is the rights, source or license concern"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "公开证据 / Public evidence"
+      description: "公开链接、作者信息或许可文本位置。不要附私人信息。/ Public links, author information or license text locations. No private data."

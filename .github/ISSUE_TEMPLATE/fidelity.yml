@@ -1,0 +1,28 @@
+name: "保真差异 / Fidelity gap"
+description: "官方观察与本实现的差异 / Observed official behavior versus this implementation"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可以使用中文或英文，推荐使用 simple English。
+        You can write in Chinese or English. Simple English is recommended.
+  - type: textarea
+    id: observation
+    attributes:
+      label: "观察条件 / Observation"
+      description: "版本、时间与时区 / Version, time and timezone"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "证据 / Evidence"
+      description: "截图或复现步骤。不要附私人信息或无权分发的文件。/ Screenshots or reproduction steps. No private data or unauthorized files."
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: "差异 / Difference"
+    validations:
+      required: true
