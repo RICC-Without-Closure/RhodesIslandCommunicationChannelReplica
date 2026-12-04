@@ -5,6 +5,7 @@ body:
     attributes:
       value: |
         可以使用中文或英文，推荐使用 simple English。
+
         You can write in Chinese or English. Simple English is recommended.
   - type: textarea
     id: reproduction

@@ -2,6 +2,8 @@
 
 This repository is an unofficial frontend reimplementation of the Arknights Rhodes Island Communication Channel WebView. It is not an official product, not a server, and not a content publishing system.
 
+The frozen official capture defines fidelity, including its bugs and limitations. Every frontend behavior fix needs evidence from that baseline; usability preferences and general best practices do not establish a replica defect.
+
 ## Start here
 
 Read these files before editing:
@@ -52,7 +54,7 @@ cd rhodes-island-communication-channel-replica
 pnpm install --frozen-lockfile
 ```
 
-如果 `pnpm` 不存在，先让用户安装符合 `^22.13.0` 或 `>=24` 要求的 Node.js，再启用 pnpm。
+如果 `pnpm` 不存在，先让用户安装 Node.js（22.13.0 及更高版本），再启用 pnpm。
 
 ### 2. 启动本地服务
 

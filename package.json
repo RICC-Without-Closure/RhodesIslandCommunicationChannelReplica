@@ -4,12 +4,13 @@
   "type": "module",
   "packageManager": "pnpm@10.33.0",
   "engines": {
-    "node": "^22.13.0 || >=24"
+    "node": ">=22.13.0"
   },
   "scripts": {
-    "dev": "pnpm prepare:fonts && pnpm build:packages && pnpm --filter @ricc-replica/replica dev",
+    "dev": "node tools/resources/fonts.mjs --if-needed && node tools/build-packages.mjs && pnpm --filter @ricc-replica/replica dev",
     "build": "pnpm prepare:fonts && pnpm build:packages && pnpm --filter @ricc-replica/replica build && node tools/resources/copy-notices.mjs && node tools/resources/npm-licenses.mjs",
     "build:packages": "node tools/build-packages.mjs",
+    "preview": "pnpm --filter @ricc-replica/replica preview",
     "prepare:fonts": "node tools/resources/fonts.mjs",
     "typecheck": "pnpm build:packages && tsc --noEmit -p apps/replica/tsconfig.json",
     "lint": "eslint .",

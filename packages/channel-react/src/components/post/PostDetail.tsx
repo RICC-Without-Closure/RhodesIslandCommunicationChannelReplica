@@ -70,6 +70,8 @@ export function PostDetail({
   useEffect(() => {
     const element = dialog.current!;
     element.showModal();
+    // Establish the hidden backdrop before the cross-fade mode opens.
+    void getComputedStyle(element, "::backdrop").opacity;
     element
       .querySelector<HTMLButtonElement>(".close-detail")
       ?.focus({ preventScroll: true });

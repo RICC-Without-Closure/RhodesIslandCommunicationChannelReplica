@@ -19,6 +19,7 @@ import {
   savePreferences,
   useAudioOrchestrator,
   AudioOrchestrationContext,
+  viewportRect,
 } from "@ricc-replica/channel-react";
 import type { Feedback, Selection } from "@ricc-replica/channel-react";
 import type { ExampleConfig } from "../../example.config.ts";
@@ -211,10 +212,12 @@ export function App({ config }: { config: ExampleConfig }) {
                       setSelection({
                         post: selected,
                         trigger,
-                        origin: trigger
-                          .closest("article")!
-                          .querySelector(".post-cover")!
-                          .getBoundingClientRect(),
+                        origin: viewportRect(
+                          trigger
+                            .closest("article")!
+                            .querySelector(".post-cover")!
+                            .getBoundingClientRect(),
+                        ),
                         musicFrameUrl:
                           selected.type === "music"
                             ? trigger

@@ -43,7 +43,7 @@
 ## 样式和资产边界
 
 - 样式只影响 `.ricc-root` 内部。
-- 尺寸使用 `--ricc-unit`；`apps/replica` 按 1920 设计宽度计算该单位。
+- 尺寸使用 `--ricc-unit`；`apps/replica` 按 1920:1080 的宽高约束计算该单位，并同步 `html` 字号。移动端竖屏按官方条件旋转 `body`，手势和媒体过渡使用旋转后的逻辑坐标。页面级处理位于 [`useDesignScale.ts`](../../apps/replica/src/app/useDesignScale.ts) 和 [`shell.css`](../../apps/replica/src/shell.css)，不属于通用样式包。
 - `channel-styles` 不内置字体文件，字体由宿主导入。
 - `channel-assets` 通过 `./assets/*` 导出资源文件，通过根入口导出 canonical 文件名 manifest。
 - `channel-react` 和 `background-threejs` 使用 manifest 中的文件名消费宿主传入的 URL 映射。
@@ -51,5 +51,7 @@
 - 表情图像来自 `@ricc-wc/arknights-emojis-stickers-icons` 依赖包，依赖版本固定在 `apps/replica/package.json`。
 
 ## 验证边界
+
+`pnpm build:packages` 使用 TypeScript project references 增量编译。构建信息保存在各包的 `dist/.tsbuildinfo`，未变化的包跳过编译；GLSL 包装模块单独检查，仅在内容变化时写入。`pnpm build:packages --force` 强制重编全部分包。
 
 `pnpm test` 检查 feed 可解析、帖子 id 不重复、相对引用能映射到 `public/` 中真实存在的文件，并检查 `channel-assets` manifest 与包内文件一致。浏览器行为测试使用 `tests/browser/controlledFeedFixture.ts` 提供的受控 feed。fork 可以替换示例文案、图片、头像、音频和目录结构。

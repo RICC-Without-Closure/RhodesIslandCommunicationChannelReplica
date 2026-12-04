@@ -4,29 +4,41 @@ Copyright © 2026 R.I.C.C. Without Closure
 <https://github.com/RICC-Without-Closure>
 
 This project is an unofficial frontend reimplementation of the Rhodes Island communication channel. It does not represent Hypergryph or other rights holders and does not claim their endorsement or authorization.
+
 本项目是非官方的罗德岛动态频道前端重实现项目，不代表鹰角网络或其他相关权利方，亦不声称获得其认可或授权。
 
 Demo assets under `public/example/` come from:
+
 `public/example/` 目录中的演示素材来源如下：
 
 - The short generated audio is the project's own asset.
+
   程序生成的短音频为本项目自有素材。
+
 - The demo illustrations in `posts/pic/` are used with permission from the artist @远洋 (QQ: 942359182), keeping the original watermark; author info is in the file names.
+
   `posts/pic/` 中的演示插画由 @远洋 老师（QQ：942359182）授权本项目使用，保留原作者水印，作者信息见文件名。
+
 - Other demo assets come from public sources on the web, are used for demonstration only, and this project claims no rights over them.
+
   其余演示素材来源于网络公开资源，仅用于演示，本项目不声明任何权利。
 
 Rights in Arknights, Rhodes Island, and related names, logos, characters, artwork, audio, models, in-game UI images, and other assets belong to their respective holders. This project's code license does not cover that third-party intellectual property, including logos, buttons, icons, backgrounds, textures, and decorative images in the game UI.
+
 《明日方舟》、罗德岛及相关名称、标识、角色、美术、音频、模型、游戏界面图像及其他素材的权利归各自权利人所有。本项目的代码许可不涵盖上述第三方知识产权，包括游戏界面中的标志、按钮、图标、背景、纹理及装饰图像。
 
 `packages/channel-assets/assets/` holds the channel UI, audio, and Three.js background assets. Third-party assets in it belong to their respective holders; the project's code license does not cover them.
+
 `packages/channel-assets/assets/` 集中存放频道界面、音频和 Three.js 背景资源。其中第三方素材的权利归各自权利人所有，本项目代码许可不涵盖这些资源。
 
 Including third-party assets does not mean this project can sublicense them. Inline emoji images come from the `@ricc-wc/arknights-emojis-stickers-icons` dependency; see that package's `NOTICE` for its rights statement.
+
 第三方素材的收录及使用不代表本项目拥有对其进行再授权的权利。行内表情图像由 `@ricc-wc/arknights-emojis-stickers-icons` 依赖包提供，相关权利声明见该包的 `NOTICE`。
 
 For fonts and other third-party dependencies, see `THIRD_PARTY_NOTICES.md`.
+
 字体及其他第三方依赖的相关声明见 `THIRD_PARTY_NOTICES.md`。
 
 The project's original code is licensed under `LICENSE`. Commercial use that fits the project's cultural background and community positioning may apply for a free commercial license granted by the maintainer group under `COMMERCIAL.md`.
+
 本项目原创代码的默认许可见 `LICENSE`。符合项目文化背景和社区定位的商业用途，可以按 `COMMERCIAL.md` 申请维护组另行授予的免费商业许可。

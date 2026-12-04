@@ -45,6 +45,10 @@ test("host-only demo categories show the third icon and scroll without a scrollb
   await expect(menu.locator(".category-option")).toHaveCount(5);
   await expect(menu).toHaveCSS("scrollbar-width", "none");
   await expect(menu).toHaveCSS("overflow-y", "auto");
+  // Constrain the menu independently of the official height-based page scale.
+  await menu.evaluate((node) => {
+    node.style.maxHeight = "120px";
+  });
   await expect
     .poll(() => menu.evaluate((node) => node.scrollHeight - node.clientHeight))
     .toBeGreaterThan(0);

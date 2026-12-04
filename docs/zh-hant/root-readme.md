@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/RICC-Without-Closure/rhodes-island-communication-channel-replica/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/RICC-Without-Closure/rhodes-island-communication-channel-replica/ci.yml?branch=main&amp;style=flat-square" alt="CI"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-orange?style=flat-square" alt="License: PolyForm Noncommercial 1.0.0"></a>
-  <a href="../../package.json"><img src="https://img.shields.io/badge/node-%5E22.13.0%20%7C%7C%20%3E%3D24-blue?style=flat-square" alt="Node"></a>
+  <a href="../../package.json"><img src="https://img.shields.io/badge/node-%3E%3D22.13.0-blue?style=flat-square" alt="Node"></a>
   <a href="../../package.json"><img src="https://img.shields.io/badge/pnpm-10.33.0-orange?style=flat-square" alt="pnpm"></a>
 </p>
 
@@ -36,12 +36,14 @@
 
 ## 運行
 
-需要 Node ^22.13.0 或 >=24、pnpm 10.33.0。
+需要 Node 22.13.0 及更高版本、pnpm 10.33.0。
 
 ```powershell
 pnpm install --frozen-lockfile
 pnpm dev
 ```
+
+開發啟動會重用已準備的字型，並按原始碼與依賴變化增量編譯分包。執行 `pnpm build` 後，可在倉庫根目錄執行 `pnpm preview` 預覽產物。
 
 `apps/replica/example.config.ts` 收集這個範例的組裝輸入，介面文案、帖子資料、表情映射和資源目錄都在這一張表裡。元件不寫死文案，未註冊的表情短碼按原文本顯示。
 

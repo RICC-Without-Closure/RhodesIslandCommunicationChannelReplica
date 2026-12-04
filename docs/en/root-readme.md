@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/RICC-Without-Closure/rhodes-island-communication-channel-replica/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/RICC-Without-Closure/rhodes-island-communication-channel-replica/ci.yml?branch=main&amp;style=flat-square" alt="CI"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-orange?style=flat-square" alt="License: PolyForm Noncommercial 1.0.0"></a>
-  <a href="../../package.json"><img src="https://img.shields.io/badge/node-%5E22.13.0%20%7C%7C%20%3E%3D24-blue?style=flat-square" alt="Node"></a>
+  <a href="../../package.json"><img src="https://img.shields.io/badge/node-%3E%3D22.13.0-blue?style=flat-square" alt="Node"></a>
   <a href="../../package.json"><img src="https://img.shields.io/badge/pnpm-10.33.0-orange?style=flat-square" alt="pnpm"></a>
 </p>
 
@@ -43,7 +43,7 @@ Maintenance rules, replica boundaries, the frozen baseline, and fork rules live 
 
 ## Run
 
-Requires Node ^22.13.0 or >=24 and pnpm 10.33.0.
+Requires Node 22.13.0 or later and pnpm 10.33.0.
 
 ```powershell
 pnpm install --frozen-lockfile
@@ -52,7 +52,9 @@ pnpm dev
 
 `pnpm dev` always serves `http://127.0.0.1:8795/`. Stop the old process before restarting so hot reload does not mix stale modules.
 
-`pnpm build` writes `dist/`; `pnpm preview` previews the build output. The build downloads and verifies TeX Gyre Heros from the official GUST archive and caches it in `.cache/fonts`.
+Development startup reuses prepared fonts and builds packages incrementally when sources or dependencies change. The first font preparation downloads and verifies TeX Gyre Heros from the official GUST archive, cached in `.cache/fonts`. Run `pnpm prepare:fonts` to repeat the full verification.
+
+`pnpm build` writes `dist/`. Then run `pnpm preview` from the repository root to preview the output.
 
 ## The assembly example
 

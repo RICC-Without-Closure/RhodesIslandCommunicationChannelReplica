@@ -157,6 +157,7 @@ export function PostCard({
       )}
       <Like
         active={favorite}
+        likedBy={post.likedBy}
         assetsUrl={assetsUrl}
         onClick={() => onFavorite(post.id)}
       />

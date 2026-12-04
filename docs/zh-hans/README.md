@@ -15,7 +15,7 @@
 | --- | --- |
 | 查已复刻行为和本地演示输入 | [官方行为与复刻口径](03-official-behavior.md) |
 | 确认 WebView 基线、分支命名和 PR 口径 | [冻结基线、fork 与协作](04-fork-baseline.md) |
-| 查缺口、验证项和范围外记录 | [项目缺口](05-project-gaps.md) |
+| 报告问题、认领任务或查看处理进度 | [GitHub Issues](https://github.com/RICC-Without-Closure/rhodes-island-communication-channel-replica/issues) |
 
 ## 语言覆盖
 

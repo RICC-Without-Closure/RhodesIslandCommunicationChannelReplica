@@ -12,6 +12,19 @@ body {
   overscroll-behavior: none;
   overflow: hidden;
 }
+body[data-rotate="1"] {
+  position: relative;
+  transform: rotate(90deg);
+}
+/* Modal dialogs use the top layer rather than the rotated body's box. */
+body[data-rotate="1"] :is(.post-detail, .picture-viewer) {
+  inset: auto;
+  top: calc((var(--ricc-layout-width) - var(--ricc-layout-height)) / 2);
+  left: calc((var(--ricc-layout-height) - var(--ricc-layout-width)) / 2);
+  width: var(--ricc-layout-width);
+  height: var(--ricc-layout-height);
+  transform: rotate(90deg);
+}
 #root {
   isolation: isolate;
   background-color: #bababa;

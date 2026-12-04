@@ -23,6 +23,8 @@ export const text: ChannelText = {
   likedOthers: "等{count}人",
   likedThis: "点赞了此帖",
   likedThisSuffix: "点赞了此帖",
+  compactLikeCount: "{count}人点赞",
+  compactLikeOverflow: "等{count}人点赞",
   retryImage: "重试图片",
   mediaUnavailable: "图片暂时无法显示",
   playMusic: "播放音乐",

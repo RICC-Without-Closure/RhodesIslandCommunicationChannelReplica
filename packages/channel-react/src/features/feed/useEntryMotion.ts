@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { RefObject } from "react";
+import { viewportRect } from "../viewport.ts";
 
 export type EntryState = "pending" | "entering" | "fading" | "settled";
 
@@ -50,7 +51,7 @@ export function useEntryMotion(
       scroller instanceof HTMLElement ? scroller.clientHeight : window.innerHeight;
     const viewportTop = () =>
       scroller instanceof HTMLElement
-        ? scroller.getBoundingClientRect().top
+        ? viewportRect(scroller.getBoundingClientRect()).top
         : 0;
 
     const finish = (id: string, delay: number) => {
@@ -84,7 +85,7 @@ export function useEntryMotion(
         if (!states.current.has(id)) states.current.set(id, "pending");
         list.push({
           id,
-          top: child.getBoundingClientRect().top - viewportTop(),
+          top: viewportRect(child.getBoundingClientRect()).top - viewportTop(),
         });
       }
       return list;

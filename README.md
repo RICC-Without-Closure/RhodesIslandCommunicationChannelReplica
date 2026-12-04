@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/RICC-Without-Closure/rhodes-island-communication-channel-replica/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/RICC-Without-Closure/rhodes-island-communication-channel-replica/ci.yml?branch=main&amp;style=flat-square" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-orange?style=flat-square" alt="License: PolyForm Noncommercial 1.0.0"></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/node-%5E22.13.0%20%7C%7C%20%3E%3D24-blue?style=flat-square" alt="Node"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/node-%3E%3D22.13.0-blue?style=flat-square" alt="Node"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/pnpm-10.33.0-orange?style=flat-square" alt="pnpm"></a>
 </p>
 
@@ -43,7 +43,7 @@
 
 ## 运行
 
-需要 Node ^22.13.0 或 >=24、pnpm 10.33.0。
+需要 Node 22.13.0 及更高版本、pnpm 10.33.0。
 
 ```powershell
 pnpm install --frozen-lockfile
@@ -52,7 +52,9 @@ pnpm dev
 
 `pnpm dev` 固定使用 `http://127.0.0.1:8795/`。重启前先结束已有进程，避免热更新混入旧模块。
 
-`pnpm build` 输出 `dist/`，`pnpm preview` 预览构建产物。构建会从 GUST 官方归档下载并校验 TeX Gyre Heros，缓存于 `.cache/fonts`。
+开发启动复用已准备好的字体，分包按源码和依赖变化增量编译。首次准备 TeX Gyre Heros 时从 GUST 官方归档下载并校验，缓存于 `.cache/fonts`；`pnpm prepare:fonts` 可重新执行完整校验。
+
+`pnpm build` 输出 `dist/`，随后在仓库根目录执行 `pnpm preview` 预览构建产物。
 
 ## 组装例子
 

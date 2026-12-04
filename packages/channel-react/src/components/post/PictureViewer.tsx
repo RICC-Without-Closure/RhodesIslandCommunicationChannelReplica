@@ -6,9 +6,10 @@ import { useChannel } from "../../context/ChannelContext.tsx";
 import type { ImageAsset } from "@ricc-replica/channel-protocol";
 import { useCarousel } from "../../features/media/useCarousel.ts";
 import { Artwork } from "../channel/Artwork.tsx";
+import { viewportRect } from "../../features/viewport.ts";
 
 function paintedRect(element: HTMLImageElement) {
-  const box = element.getBoundingClientRect();
+  const box = viewportRect(element.getBoundingClientRect());
   const ratio =
     element.naturalWidth / element.naturalHeight || box.width / box.height;
   const width = Math.min(box.width, box.height * ratio);

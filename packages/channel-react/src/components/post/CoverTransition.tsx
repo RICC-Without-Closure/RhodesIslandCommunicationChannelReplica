@@ -3,6 +3,7 @@ import type { Post } from "@ricc-replica/channel-protocol";
 import type { AssetBase } from "../../features/assets.ts";
 import { TextCover } from "./TextCover.tsx";
 import { MUSIC_MASK_RADIUS, musicMaskColor } from "@ricc-replica/music-webgl";
+import { viewportRect } from "../../features/viewport.ts";
 
 export type CoverPhase =
   | "measuring"
@@ -72,7 +73,7 @@ function measureTarget(
     post.type === "music" ? ".music-player" :
       post.type === "text" ? ".detail-text-cover" : ".detail-image-stage",
   );
-  const rect = stage?.getBoundingClientRect();
+  const rect = stage ? viewportRect(stage.getBoundingClientRect()) : undefined;
   if (!stage || !validRect(rect)) return undefined;
   const radius = Number.parseFloat(getComputedStyle(stage).borderTopLeftRadius);
   const aspect = post.coverAspectRatio;
@@ -168,7 +169,9 @@ export function useCoverTransition({
     }
     const source = getReturnSourceRef.current();
     const target = measureTarget(panel, post);
-    const card = source?.isConnected ? source.getBoundingClientRect() : undefined;
+    const card = source?.isConnected
+      ? viewportRect(source.getBoundingClientRect())
+      : undefined;
     if (!source || !validRect(card) || !target) {
       const timer = setTimeout(() => setPhase("exited"), UNSETTLE_MS);
       return () => clearTimeout(timer);

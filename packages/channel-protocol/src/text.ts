@@ -3,6 +3,7 @@ export type TextKey =
   | "openPost" | "postCover" | "imageCount" | "imagePosition" | "imageAlt"
   | "closeImage" | "closeDetail" | "viewImage" | "previousImage" | "nextImage"
   | "like" | "unlike" | "selfName" | "likedOthers" | "likedThis" | "likedThisSuffix"
+  | "compactLikeCount" | "compactLikeOverflow"
   | "retryImage" | "mediaUnavailable" | "playMusic" | "pauseMusic" | "musicLoadFailed"
   | "refreshUpdated" | "refreshLatest" | "refreshFailed"
   | "loading" | "startupNetworkError" | "posts" | "empty" | "feedEnd"

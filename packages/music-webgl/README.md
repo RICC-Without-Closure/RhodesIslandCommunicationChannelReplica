@@ -10,12 +10,12 @@ The flow shader reimplements the analyzed mathematical behavior: triangular simp
 
 GLSL sources live in `src/shaders/`. Native WebGL 1 owns the shader header: both files start with `#version 100`, the vertex shader declares its attribute and varying, and the fragment shader declares float precision. The explicit version also prevents standalone IDE validators from assuming desktop GLSL 110. Do not add Three.js built-ins or GLSL 300 syntax. `src/shaders.d.ts` types raw imports as strings; it does not validate GLSL syntax.
 
-Run `pnpm build:packages` from the repository root. `tools/build-packages.mjs` converts raw imports into generated JavaScript string modules in `dist/shaders/`, so package consumers need no Vite-specific loader. Edit GLSL sources, not generated modules. `tests/browser/shaders.spec.ts` checks compilation, linking, actual framebuffer changes and animation in Chromium.
+Run `pnpm build:packages` from the repository root. `tools/build-packages.mjs` converts raw imports into generated JavaScript string modules in `dist/shaders/`, so package consumers need no Vite-specific loader. GLSL-only changes update these modules even when TypeScript skips compilation; unchanged outputs are not rewritten. Edit GLSL sources, not generated modules. `tests/browser/shaders.spec.ts` checks compilation, linking, actual framebuffer changes and animation in Chromium.
 
 `tests/browser/fluid-reference.spec.ts` compares GPU pixels for default, real-post, color-override and six-octave parameters at fixed times. It reads reference GLSL from an explicitly supplied local capture; reference source is never copied into this package or its build. Without that input the comparison is skipped. After building, run from the frontend repository root:
 
 ```powershell
-$env:RICC_REFERENCE_SCRIPT = (Resolve-Path "../packages/ak-webview-fetch/out/site/index.b5507e.js").Path
+$env:RICC_REFERENCE_SCRIPT = (Resolve-Path "../resources/arknights-ricc-webview-extractor/out/site/index.b5507e.js").Path
 $env:RICC_WEBGL_BACKEND = "d3d11"
 pnpm exec playwright test fluid-reference.spec.ts
 Remove-Item Env:RICC_REFERENCE_SCRIPT, Env:RICC_WEBGL_BACKEND

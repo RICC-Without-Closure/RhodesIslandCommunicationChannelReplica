@@ -1,6 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": "dist/.tsbuildinfo",
     "rootDir": "src",
     "outDir": "dist",
     "types": [
@@ -8,6 +10,12 @@
       "react-dom"
     ]
   },
+  "references": [
+    { "path": "../channel-assets" },
+    { "path": "../channel-protocol" },
+    { "path": "../music-webgl" },
+    { "path": "../channel-audio" }
+  ],
   "include": [
     "src"
   ],

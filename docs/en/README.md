@@ -15,7 +15,7 @@ The root [README](../../README.md) is the project introduction and run entry. Th
 | --- | --- |
 | Check replicated behavior and local demo inputs | [Official behavior and replica rules](03-official-behavior.md) |
 | Check the WebView baseline, branch naming, and PR rules | [Frozen baseline, forks, and collaboration](04-fork-baseline.md) |
-| Check gaps, verification items, and out-of-scope records | [Project gaps](05-project-gaps.md) |
+| Report a problem, claim work, or follow its progress | [GitHub Issues](https://github.com/RICC-Without-Closure/rhodes-island-communication-channel-replica/issues) |
 
 ## Language coverage
 

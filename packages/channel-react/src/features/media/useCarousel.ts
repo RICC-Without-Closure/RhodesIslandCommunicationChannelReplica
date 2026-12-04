@@ -4,6 +4,7 @@ import type {
   MouseEvent as ReactMouseEvent,
   RefObject,
 } from "react";
+import { viewportPoint } from "../viewport.ts";
 
 export function useCarousel({
   index,
@@ -86,7 +87,7 @@ export function useCarousel({
     setOffset(0);
     if (!start || start.owner !== "horizontal") return;
     suppressed.current = Date.now() + 500;
-    const distance = event.clientX - start.x;
+    const distance = viewportPoint(event).x - start.x;
     const width = root.current?.clientWidth ?? 0;
     const threshold = Math.min(120, Math.max(48, width * 0.2));
     if (
@@ -112,11 +113,12 @@ export function useCarousel({
           (event.target as Element).closest("[data-carousel-gesture-ignore]")
         )
           return;
+        const point = viewportPoint(event);
         gesture.current = {
-          x: event.clientX,
-          y: event.clientY,
+          x: point.x,
+          y: point.y,
           time: event.timeStamp,
-          lastX: event.clientX,
+          lastX: point.x,
           lastTime: event.timeStamp,
           velocity: 0,
           owner: "pending",
@@ -125,8 +127,9 @@ export function useCarousel({
       onPointerMove: (event: ReactPointerEvent<HTMLElement>) => {
         const start = gesture.current;
         if (!start || start.owner === "vertical") return;
-        const dx = event.clientX - start.x,
-          dy = event.clientY - start.y;
+        const point = viewportPoint(event);
+        const dx = point.x - start.x,
+          dy = point.y - start.y;
         if (start.owner === "pending") {
           if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
           start.owner =
@@ -141,11 +144,11 @@ export function useCarousel({
               -3,
               Math.min(
                 3,
-                (event.clientX - start.lastX) /
+                (point.x - start.lastX) /
                   Math.max(1, event.timeStamp - start.lastTime),
               ),
             );
-        start.lastX = event.clientX;
+        start.lastX = point.x;
         start.lastTime = event.timeStamp;
         if (event.cancelable) event.preventDefault();
         suppressed.current = Date.now() + 500;

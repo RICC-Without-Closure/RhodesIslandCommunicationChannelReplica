@@ -23,6 +23,7 @@ export * from "./features/feed/useMasonry.ts";
 export * from "./features/feed/usePullRefresh.ts";
 export * from "./features/media/useCarousel.ts";
 export * from "./features/assets.ts";
+export * from "./features/viewport.ts";
 export * from "./context/ChannelContext.tsx";
 export * from "./features/audio/useAudioOrchestrator.ts";
 export * from "./features/audio/AudioContext.ts";

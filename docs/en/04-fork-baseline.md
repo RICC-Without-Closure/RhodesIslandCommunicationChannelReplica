@@ -19,6 +19,41 @@ This repository uses one fixed WebView snapshot as the replica baseline. Fidelit
 
 After an upstream WebView update, record the new page, scripts, and hashes first, then establish a new baseline. Behavior notes must name the baseline they apply to.
 
+## Official behavior retained in this baseline
+
+These records apply to the `5f21b2cc` capture above. They are not a task list. Check the corresponding official behavior before changing them. Track implementation problems and progress in [GitHub Issues](https://github.com/RICC-Without-Closure/rhodes-island-communication-channel-replica/issues), not a second backlog in the docs.
+
+### Four text-cover parameters have no rendering effect
+
+Official normalization and component calls pass `gradientColor`, `maskRange`, `maskOpacity`, and `backgroundBlur`, but final SVG component `K` does not read them. A field in the protocol is not evidence that a gradient, mask, or blur must be added.
+
+- Source: `hR`, `sQ`, and `K` in `index.b5507e.js`. `K` occupies zero-based UTF-16 character offsets `192575–193930`.
+- Verification: hold the title, background, text color, and font size fixed; switch gradient black/white, mask range 0/100, mask opacity 0/1, and blur 0/100. On 2026-12-04, local offline replay in Chromium/SwiftShader at 1440x1000 with reduced motion produced identical complete cover SVGs.
+- Retain: do not add client-side composition for these fields. This path consumes an already rendered background image; the old missing-layered-composition claim is not implementation evidence.
+
+### Portrait rotation depends on the mobile UA
+
+Page assembly disables auto-rotation on desktop and keeps viewport-based rotation on mobile. Desktop portrait does not rotate. Do not expand this to every portrait viewport for layout consistency.
+
+- Source: `e2` in module `7044`, the mobile-UA check in page assembly, and the scaling function at character offsets `203538–203759`.
+- Verification: at 390x844, a desktop UA stays in portrait with a 3.25px unit. An Android UA rotates 90 degrees, uses logical dimensions 844x390, and a 5.77778px unit. Rotation rounds odd dimensions up to even values and scales logical dimensions against 1920:1080.
+- Retain: reproduce the existing triggers and coordinate mapping rather than adding responsive rules.
+
+### Behavior checked against the main-branch implementation
+
+On 2026-12-04, local offline replay in Chromium/SwiftShader supplied identical inputs to the current implementation and the frozen official page:
+
+| Condition | Matching official and replica result |
+| --- | --- |
+| Desktop, 1920x720 | No rotation; 10.6667px unit |
+| Desktop, 390x844 | No rotation; 3.25px unit |
+| Android UA, 390x844 | 90-degree rotation; logical size 844x390; top 227px, left -227px; 5.77778px unit |
+| Resize the same Android page to 844x390 | No rotation; clear top/left; 5.77778px unit |
+| Resize the same Android page to 391x845 | Round logical size to 846x392; 5.80741px unit |
+| Likes from Alpha, Beta, Gamma, Delta with the same 16px/20px font | At 220px, all names; at 110px, “Alpha、Beta等4人点赞”; at 55px and 20px, “4人点赞” |
+
+Layout comparison checked `body` dimensions, offsets, rotation matrix, and the `html` font size. Like comparison checked rendered text. `tests/browser/fidelity.spec.ts` covers scaling, consecutive viewport changes, rotated detail and carousel interactions, image-viewer return, and like toggling. Native game WebView and real-device acceptance were not run in this pass.
+
 ## Branch naming
 
 Downstream forks and long-lived derivative branches use the WebView baseline date and the main-script hash prefix:
@@ -61,6 +96,12 @@ Not suitable for the main repository:
 5. To combine package capabilities, use each package's `exports` in `package.json`.
 6. To report a defect in the main repository, file an Issue or PR with a minimal reproduction.
 7. Mark capabilities added downstream as downstream implementations in downstream docs.
+
+## Official snapshot and replay tool
+
+[RICC-Without-Closure/arknights-ricc-webview-extractor](https://github.com/RICC-Without-Closure/arknights-ricc-webview-extractor) captures the official page's static resources and replays them locally. Compare against the frozen snapshot and hashes recorded here; a new capture does not automatically replace the baseline.
+
+This is the planned public repository URL. The repository has not been uploaded yet.
 
 ## PR rules
 

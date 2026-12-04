@@ -507,6 +507,26 @@
   align-items: center;
   margin-right: calc(0.75 * var(--ricc-unit, 16px));
 }
+:where(.ricc-root) .compact-like {
+  position: relative;
+  display: block;
+  white-space: normal;
+}
+:where(.ricc-root) .compact-like-output,
+:where(.ricc-root) .compact-like-measure {
+  display: block;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+:where(.ricc-root) .compact-like-measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  visibility: hidden;
+  pointer-events: none;
+}
 :where(.ricc-root) .liked-users img {
   width: calc(2.25 * var(--ricc-unit, 16px));
   height: calc(2.25 * var(--ricc-unit, 16px));
@@ -881,10 +901,21 @@
 }
 :where(.ricc-root) .post-detail::backdrop {
   background: #0000004d;
-  transition: background 0.16s;
+  opacity: 0;
+  transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+:where(.ricc-root) .post-detail:not([data-cover-phase="measuring"])::backdrop {
+  opacity: 1;
 }
 :where(.ricc-root) .post-detail[data-cover-phase="returning"]::backdrop {
-  background: transparent;
+  opacity: 0;
+  transition-duration: 0.42s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.ricc-root) .post-detail[data-cover-phase]::backdrop {
+    transition-duration: 80ms;
+  }
 }
 :where(.ricc-root) .post-detail[data-cover-phase="returning"] .detail-panel {
   opacity: 0;

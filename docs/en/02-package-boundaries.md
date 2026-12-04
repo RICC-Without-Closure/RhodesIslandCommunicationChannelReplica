@@ -43,7 +43,7 @@ Downstream projects may modify this example or write their own host under the sa
 ## Style and asset boundaries
 
 - Styles only apply inside `.ricc-root`.
-- Sizes use `--ricc-unit`; `apps/replica` computes it from a 1920 design width.
+- Sizes use `--ricc-unit`; `apps/replica` computes it from both dimensions against 1920:1080 and updates the `html` font size. Mobile portrait rotates `body` under the official conditions; gestures and media transitions use logical coordinates. This page-level behavior lives in [`useDesignScale.ts`](../../apps/replica/src/app/useDesignScale.ts) and [`shell.css`](../../apps/replica/src/shell.css), not the shared style package.
 - `channel-styles` ships no font files; the host imports fonts.
 - `channel-assets` exports asset files through `./assets/*` and the canonical file-name manifest through its root entry.
 - `channel-react` and `background-threejs` consume host-provided URL maps keyed by manifest names.
@@ -51,5 +51,7 @@ Downstream projects may modify this example or write their own host under the sa
 - Emoji images come from the `@ricc-wc/arknights-emojis-stickers-icons` dependency, pinned in `apps/replica/package.json`.
 
 ## Verification boundaries
+
+`pnpm build:packages` uses TypeScript project references for incremental compilation. Each package keeps build information in `dist/.tsbuildinfo`; unchanged packages skip compilation. GLSL wrappers are checked separately and written only when their content changes. Use `pnpm build:packages --force` to rebuild every package.
 
 `pnpm test` checks that the feed parses, post ids are unique, relative references map to real files under `public/`, and the `channel-assets` manifest matches the package files. Browser behavior tests use the controlled feed in `tests/browser/controlledFeedFixture.ts`. Forks may replace the example text, images, avatars, audio, and directory layout.

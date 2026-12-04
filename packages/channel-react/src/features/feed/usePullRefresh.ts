@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { RefObject, MouseEvent as ReactMouseEvent } from "react";
+import { viewportPoint } from "../viewport.ts";
 
 export function usePullRefresh(
   root: RefObject<HTMLElement>,
@@ -52,19 +53,24 @@ export function usePullRefresh(
       if (trigger) refresh.current();
     };
     const down = (event: MouseEvent) => {
-      if (event.button === 0) begin(event.clientX, event.clientY);
+      const point = viewportPoint(event);
+      if (event.button === 0) begin(point.x, point.y);
     };
-    const mouseMove = (event: MouseEvent) =>
-      move(event.clientX, event.clientY, event);
+    const mouseMove = (event: MouseEvent) => {
+      const point = viewportPoint(event);
+      move(point.x, point.y, event);
+    };
     const mouseUp = () => end();
     const cancel = () => end(true);
     const touchStart = (event: TouchEvent) => {
       if (event.touches.length !== 1) return cancel();
-      begin(event.touches[0].clientX, event.touches[0].clientY);
+      const point = viewportPoint(event.touches[0]);
+      begin(point.x, point.y);
     };
     const touchMove = (event: TouchEvent) => {
       if (event.touches.length !== 1) return cancel();
-      move(event.touches[0].clientX, event.touches[0].clientY, event);
+      const point = viewportPoint(event.touches[0]);
+      move(point.x, point.y, event);
     };
     element.addEventListener("mousedown", down);
     element.addEventListener("touchstart", touchStart, { passive: true });

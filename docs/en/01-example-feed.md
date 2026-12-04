@@ -93,7 +93,7 @@ A music post can set a static cover with `coverUrl`. That cover goes through the
 | `displayParams.authorNameColor` | card author name color, `#rrggbb` |
 | `displayParams.detailAuthorNameColor` | detail author name color, `#rrggbb` |
 | `categories` | category id array; the demo category switch in `apps/replica` overrides it |
-| `likedBy` | liking users array; may be empty |
+| `likedBy` | liking users array; may be empty; cards show a two-line summary using each user's `name` |
 
 ## Restricted rich text
 

@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/RICC-Without-Closure/rhodes-island-communication-channel-replica/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/RICC-Without-Closure/rhodes-island-communication-channel-replica/ci.yml?branch=main&amp;style=flat-square" alt="CI"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-orange?style=flat-square" alt="License: PolyForm Noncommercial 1.0.0"></a>
-  <a href="../../package.json"><img src="https://img.shields.io/badge/node-%5E22.13.0%20%7C%7C%20%3E%3D24-blue?style=flat-square" alt="Node"></a>
+  <a href="../../package.json"><img src="https://img.shields.io/badge/node-%3E%3D22.13.0-blue?style=flat-square" alt="Node"></a>
   <a href="../../package.json"><img src="https://img.shields.io/badge/pnpm-10.33.0-orange?style=flat-square" alt="pnpm"></a>
 </p>
 
@@ -38,12 +38,14 @@
 
 ## 실행
 
-Node ^22.13.0 또는 >=24, pnpm 10.33.0이 필요합니다.
+Node 22.13.0 이상, pnpm 10.33.0이 필요합니다.
 
 ```powershell
 pnpm install --frozen-lockfile
 pnpm dev
 ```
+
+개발 시작 시 준비된 폰트를 재사용하고 소스와 의존성 변경에 따라 패키지를 증분 빌드합니다. `pnpm build` 후 저장소 루트에서 `pnpm preview`를 실행하면 빌드 결과를 미리 볼 수 있습니다.
 
 `apps/replica/example.config.ts`는 이 예제의 조립 입력을 모은 파일입니다. 화면 텍스트, 게시글 데이터, 이모지 매핑, 에셋 디렉터리가 이 테이블에 있습니다. 컴포넌트에는 하드코딩된 텍스트가 없으며, 등록되지 않은 이모지 단축코드는 원래 텍스트 그대로 표시됩니다.
 

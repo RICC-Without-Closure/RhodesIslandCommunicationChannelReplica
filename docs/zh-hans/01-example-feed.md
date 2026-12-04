@@ -93,7 +93,7 @@ public/example/posts/voice/   音频
 | `displayParams.authorNameColor` | 卡片作者名颜色，格式为 `#rrggbb` |
 | `displayParams.detailAuthorNameColor` | 详情作者名颜色，格式为 `#rrggbb` |
 | `categories` | 分类 id 数组；`apps/replica` 的演示分类开关会覆盖它 |
-| `likedBy` | 点赞用户数组，可为空 |
+| `likedBy` | 点赞用户数组，可为空；卡片按 `name` 展示两行内的姓名摘要 |
 
 ## 受限富文本
 
