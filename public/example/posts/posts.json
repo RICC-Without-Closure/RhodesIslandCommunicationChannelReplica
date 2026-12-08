@@ -17,7 +17,7 @@
       ],
       "author": {
         "name": "阿米娅",
-        "avatar": "avater/amiya-example.png"
+        "avatar": "avatar/amiya-example.png"
       },
       "displayParams": {
         "authorNameColor": null,
@@ -41,7 +41,7 @@
       ],
       "author": {
         "name": "忍冬",
-        "avatar": "avater/vulpis-example.png"
+        "avatar": "avatar/vulpis-example.png"
       },
       "displayParams": {
         "authorNameColor": null,
@@ -65,7 +65,7 @@
       ],
       "author": {
         "name": "夕",
-        "avatar": "avater/xi-example.png"
+        "avatar": "avatar/xi-example.png"
       },
       "displayParams": {
         "authorNameColor": null,
@@ -95,7 +95,7 @@
       "assets": [],
       "author": {
         "name": "艾雅法拉",
-        "avatar": "avater/eyjafjalla-example.png"
+        "avatar": "avatar/eyjafjalla-example.png"
       },
       "displayParams": {
         "authorNameColor": null,
@@ -125,7 +125,7 @@
       "assets": [],
       "author": {
         "name": "艾雅法拉",
-        "avatar": "avater/eyjafjalla-example.png"
+        "avatar": "avatar/eyjafjalla-example.png"
       },
       "displayParams": {
         "authorNameColor": null,
@@ -148,7 +148,7 @@
       ],
       "author": {
         "name": "整合运动（雾）",
-        "avatar": "avater/demo.svg"
+        "avatar": "avatar/demo.svg"
       },
       "displayParams": {
         "authorNameColor": null,

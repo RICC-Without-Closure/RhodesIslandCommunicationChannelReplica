@@ -14,7 +14,7 @@ public/example/posts/posts.json
 
 ```text
 public/example/posts/pic/     图片
-public/example/posts/avater/  头像，目录名保持 avater
+public/example/posts/avatar/  头像
 public/example/posts/voice/   音频
 ```
 
@@ -118,4 +118,4 @@ public/example/posts/voice/   音频
 2. `posts` 和 `categories` 是否都是数组；
 3. 每个 `id` 是否唯一；
 4. 图片路径是否真实存在；
-5. 头像目录是否误写成了 `avatar`，当前示例目录名是 `avater`。
+5. 头像目录是否误写成了 `avater`，当前示例目录名是 `avatar`。

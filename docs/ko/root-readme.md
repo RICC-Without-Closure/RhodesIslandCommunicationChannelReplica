@@ -34,7 +34,7 @@
 
 이 저장소는 프론트엔드 전용입니다. 서버, 인증, 콘텐츠 배포 파이프라인이 없습니다.
 
-기본 예제는 실행 중 `public/example/posts/posts.json`을 읽으며, 미디어는 `pic/`, `avater/`, `voice/` 하위 폴더로 분류됩니다. 채널의 정규 에셋은 `packages/channel-assets/assets/`에 모여 있으며, 전역 BGM은 `assets/audio/our-life.mp3`입니다. 에셋 위치와 의존성은 [영어 안내](../en/root-readme.md)를 참고하세요. 게임 에셋의 권리는 각 권리자에게 있습니다. [NOTICE](../../NOTICE)를 참고하세요.
+기본 예제는 실행 중 `public/example/posts/posts.json`을 읽으며, 미디어는 `pic/`, `avatar/`, `voice/` 하위 폴더로 분류됩니다. 채널의 정규 에셋은 `packages/channel-assets/assets/`에 모여 있으며, 전역 BGM은 `assets/audio/our-life.mp3`입니다. 에셋 위치와 의존성은 [영어 안내](../en/root-readme.md)를 참고하세요. 게임 에셋의 권리는 각 권리자에게 있습니다. [NOTICE](../../NOTICE)를 참고하세요.
 
 ## 실행
 

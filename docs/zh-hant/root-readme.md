@@ -32,7 +32,7 @@
 
 這是純前端倉庫：沒有伺服器、沒有帳號驗證、沒有內容發布流水線。倉庫提供資料協議、作用域樣式、React 元件和兩個獨立渲染管線，`apps/replica` 是最小組裝範例，用一張設定表把這些能力裝配成完整頻道頁。
 
-預設範例在執行時讀取 `public/example/posts/posts.json`，媒體按 `pic/`、`avater/`、`voice/` 子目錄分類。頻道正規素材集中在 `packages/channel-assets/assets/`，全域 BGM 是 `assets/audio/our-life.mp3`。遊戲相關素材的權利歸各自權利人，見 [NOTICE](../../NOTICE)。
+預設範例在執行時讀取 `public/example/posts/posts.json`，媒體按 `pic/`、`avatar/`、`voice/` 子目錄分類。頻道正規素材集中在 `packages/channel-assets/assets/`，全域 BGM 是 `assets/audio/our-life.mp3`。遊戲相關素材的權利歸各自權利人，見 [NOTICE](../../NOTICE)。
 
 ## 運行
 

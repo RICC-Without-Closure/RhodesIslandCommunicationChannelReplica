@@ -66,7 +66,7 @@ pnpm dev
 - `assetsUrl`：由 `channel-assets` 解析出的 UI 贴图映射；缺省时组件使用内置矢量或文字兜底。
 - `background`：由 `channel-assets` 解析出的 Three.js 背景资源映射；缺省时没有动态背景。
 
-`posts.json` 用相对路径引用媒体，按数据文件自身 URL 解析；示例媒体按 `pic/`、`avater/`、`voice/` 子目录存放。字段和模板见[示例数据与素材模板](docs/zh-hans/01-example-feed.md)。
+`posts.json` 用相对路径引用媒体，按数据文件自身 URL 解析；示例媒体按 `pic/`、`avatar/`、`voice/` 子目录存放。字段和模板见[示例数据与素材模板](docs/zh-hans/01-example-feed.md)。
 
 行内表情由 `@ricc-wc/arknights-emojis-stickers-icons` 依赖包查询渲染，固定为 `RICC-Without-Closure/arknights-emojis-stickers-icons` 的 commit `c3c63be`。构建会把依赖包中的表情图像纳入前端产物，权利声明见该包。未注册短码按原文本显示。
 

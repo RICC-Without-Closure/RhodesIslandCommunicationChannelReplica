@@ -66,7 +66,7 @@ Development startup reuses prepared fonts and builds packages incrementally when
 - `assetsUrl`: UI image map resolved from `channel-assets`; without it, components fall back to built-in vectors or text.
 - `background`: Three.js background asset map resolved from `channel-assets`; without it there is no animated background.
 
-`posts.json` references media with relative paths resolved against the data file's own URL; example media is stored in `pic/`, `avater/`, and `voice/` subfolders. Fields and templates are documented in [Example feed and asset templates](01-example-feed.md).
+`posts.json` references media with relative paths resolved against the data file's own URL; example media is stored in `pic/`, `avatar/`, and `voice/` subfolders. Fields and templates are documented in [Example feed and asset templates](01-example-feed.md).
 
 Inline emoji render through the `@ricc-wc/arknights-emojis-stickers-icons` dependency, pinned to commit `c3c63be` of `RICC-Without-Closure/arknights-emojis-stickers-icons`. The build bundles the emoji images into the frontend output; rights notices live in that package. Unregistered shortcodes render as plain text.
 

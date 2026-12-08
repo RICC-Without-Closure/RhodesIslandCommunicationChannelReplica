@@ -34,7 +34,7 @@
 
 このリポジトリはフロントエンドのみです。サーバー、認証、コンテンツ公開パイプラインはありません。
 
-既定の例は実行時に `public/example/posts/posts.json` を読み込み、メディアは `pic/`、`avater/`、`voice/` のサブフォルダに分類されます。チャンネルの正規素材は `packages/channel-assets/assets/` に集約され、全体 BGM は `assets/audio/our-life.mp3` です。素材の配置と依存関係は[英語の説明](../en/root-readme.md)を参照してください。ゲーム素材の権利は各権利者に帰属します。[NOTICE](../../NOTICE) をご確認ください。
+既定の例は実行時に `public/example/posts/posts.json` を読み込み、メディアは `pic/`、`avatar/`、`voice/` のサブフォルダに分類されます。チャンネルの正規素材は `packages/channel-assets/assets/` に集約され、全体 BGM は `assets/audio/our-life.mp3` です。素材の配置と依存関係は[英語の説明](../en/root-readme.md)を参照してください。ゲーム素材の権利は各権利者に帰属します。[NOTICE](../../NOTICE) をご確認ください。
 
 ## 実行
 

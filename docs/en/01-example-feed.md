@@ -14,7 +14,7 @@ Example media is stored by type:
 
 ```text
 public/example/posts/pic/     images
-public/example/posts/avater/  avatars; the folder name stays avater
+public/example/posts/avatar/  avatars
 public/example/posts/voice/   audio
 ```
 
@@ -118,4 +118,4 @@ When the page is blank or the terminal reports errors, check:
 2. Whether `posts` and `categories` are both arrays;
 3. Whether every `id` is unique;
 4. Whether the image paths actually exist;
-5. Whether the avatar folder was mistyped as `avatar`; the example folder is `avater`.
+5. Whether the avatar folder was mistyped as `avater`; the example folder is `avatar`.

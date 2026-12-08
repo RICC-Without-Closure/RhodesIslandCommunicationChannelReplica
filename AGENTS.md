@@ -72,7 +72,7 @@ http://127.0.0.1:8795/
 
 ### 3. 改帖子
 
-`public/example/posts/` 是现成的完整示例：`posts.json` 里已有图片帖、文字帖、音乐帖的真实对象，`pic/`、`avater/`、`voice/` 里放着它们引用的真实文件。新帖子直接从 `posts.json` 复制一条现成对象再改。
+`public/example/posts/` 是现成的完整示例：`posts.json` 里已有图片帖、文字帖、音乐帖的真实对象，`pic/`、`avatar/`、`voice/` 里放着它们引用的真实文件。新帖子直接从 `posts.json` 复制一条现成对象再改。
 
 主要改这个文件：
 
@@ -86,10 +86,10 @@ public/example/posts/posts.json
 public/example/posts/pic/
 ```
 
-头像通常放这里，注意目录名是 `avater`，不是 `avatar`：
+头像通常放这里：
 
 ```text
-public/example/posts/avater/
+public/example/posts/avatar/
 ```
 
 音频通常放这里：
@@ -120,7 +120,7 @@ public/example/posts/voice/
   ],
   "author": {
     "name": "阿米娅",                   // 改：显示名
-    "avatar": "avater/amiya-example.png" // 改：相对路径，注意目录名是 avater
+    "avatar": "avatar/amiya-example.png" // 改：相对路径
   },
   "displayParams": {
     "authorNameColor": null,           // 照原样留；需要时填颜色字符串
@@ -138,7 +138,7 @@ public/example/posts/voice/
 - 文字帖（带 `coverParams` 封面参数）：`demo-eyjafjalla-delete-request`；
 - 音乐帖（`assets` 里是 `type: "music"` + `name`，顶层多一个 `title`）：`demo-example-tone`。
 
-头像文件放 `avater/` 并在 `author.avatar` 用相对路径引用；演示头像现成可用，也可换成自己的文件。每个 `id` 必须唯一。
+头像文件放 `avatar/` 并在 `author.avatar` 用相对路径引用；演示头像现成可用，也可换成自己的文件。每个 `id` 必须唯一。
 
 正文可以使用 `:短码:` 表情、`**粗体**`、`~~删除线~~`、`[c=#5e5e5e]颜色[/c]`。可用短码由 `@ricc-wc/arknights-emojis-stickers-icons` 依赖包提供，未注册表情按原文本显示。
 
