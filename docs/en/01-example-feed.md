@@ -87,6 +87,7 @@ A music post can set a static cover with `coverUrl`. That cover goes through the
 | `content` | body; may contain restricted rich text and emoji shortcodes |
 | `title` | cover title for text posts |
 | `coverAspectRatio` | cover aspect ratio; defaults to `0.75` and is clamped to `0.2`–`4` |
+| `coverParams` | optional on text posts; parameters recorded by official server-side cover composition. The client only applies `textColor` and `fontSize`; `gradientColor`, `maskRange`, `maskOpacity`, `backgroundBlur`, `backgroundUrl`, and `coordinateText` are provenance records with no rendering effect (see [fork baseline](04-fork-baseline.md)) |
 | `assets` | image or music resource array |
 | `author.name` | author name, required |
 | `author.avatar` | author avatar; may be a path relative to `posts.json` |

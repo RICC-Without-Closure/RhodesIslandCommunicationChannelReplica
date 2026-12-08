@@ -87,6 +87,7 @@ public/example/posts/voice/   音频
 | `content` | 正文，可包含受限富文本和表情短码 |
 | `title` | 文字帖封面标题 |
 | `coverAspectRatio` | 封面宽高比，缺失时默认为 `0.75`，并被限制在 `0.2` 到 `4` |
+| `coverParams` | 文字帖可选；官方服务端合成封面时记录的参数。客户端仅应用 `textColor`、`fontSize`；`gradientColor`、`maskRange`、`maskOpacity`、`backgroundBlur`、`backgroundUrl`、`coordinateText` 为服务端出图记录，无渲染效果（见[冻结基线](04-fork-baseline.md)） |
 | `assets` | 图片或音乐资源数组 |
 | `author.name` | 作者名，必填 |
 | `author.avatar` | 作者头像，可相对 `posts.json` 引用 |

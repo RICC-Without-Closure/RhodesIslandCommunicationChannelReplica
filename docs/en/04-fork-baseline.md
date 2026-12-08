@@ -27,9 +27,12 @@ These records apply to the `5f21b2cc` capture above. They are not a task list. C
 
 Official normalization and component calls pass `gradientColor`, `maskRange`, `maskOpacity`, and `backgroundBlur`, but final SVG component `K` does not read them. A field in the protocol is not evidence that a gradient, mask, or blur must be added.
 
-- Source: `hR`, `sQ`, and `K` in `index.b5507e.js`. `K` occupies zero-based UTF-16 character offsets `192575–193930`.
+Together with `backgroundUrl` and `coordinateText`, these four fields are records of server-side composition. An official text post ships both a baked `coverUrl` plate image and `coverParams`: `backgroundUrl` is the pre-composition source image, and the four parameters record the compositor inputs (gradient base color, mask range/opacity, background blur). The client only paints the baked image and draws the title on top with `textColor` and `fontSize`; `coordinateText` is preserved by normalization (falling back to `title`) and has no client-side read. Captured values such as the `#23c7c9` gradient or the 94/100 mask describe the rendering recipe, not a client contract.
+
+- Data evidence: official feed captures show `type: "text"` posts carrying both `coverUrl` (finished PNG) and `coverParams.backgroundUrl` (source image) plus the compositor parameters; demo data with `coverUrl` and `backgroundUrl` both `null` renders a plain-color plate.
+- Source: `hR`, `sQ`, and `K` in `index.b5507e.js`. `K` occupies zero-based UTF-16 character offsets `192575–193930` and does not read the four parameters; `coordinateText` is written but never read during normalization.
 - Verification: hold the title, background, text color, and font size fixed; switch gradient black/white, mask range 0/100, mask opacity 0/1, and blur 0/100. On 2026-12-04, local offline replay in Chromium/SwiftShader at 1440x1000 with reduced motion produced identical complete cover SVGs.
-- Retain: do not add client-side composition for these fields. This path consumes an already rendered background image; the old missing-layered-composition claim is not implementation evidence.
+- Retain: do not add client-side composition for these fields. This path consumes an already rendered background image; the old missing-layered-composition claim is not implementation evidence. `textColor` and `fontSize` are still applied by the client and are out of this section's scope.
 
 ### Portrait rotation depends on the mobile UA
 
