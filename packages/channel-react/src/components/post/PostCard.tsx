@@ -7,7 +7,6 @@ import { RichText } from "./RichText.tsx";
 import { Like } from "./Like.tsx";
 import { TextCover } from "./TextCover.tsx";
 import { Artwork } from "../channel/Artwork.tsx";
-import { Marquee } from "./Marquee.tsx";
 import { useChannel } from "../../context/ChannelContext.tsx";
 import { FluidCover } from "./FluidCover.tsx";
 import { MUSIC_CONTENT_SCALE } from "@ricc-replica/music-webgl";
@@ -160,13 +159,13 @@ export function PostCard({
       </div>
       {post.type === "music" && (
         <div className="music-caption">
-          <Marquee text={post.title} />
-          <Marquee text={post.content} />
+          <p>{post.title}</p>
+          <p>{post.content}</p>
         </div>
       )}
       {post.type !== "music" && post.content.trim() && (
         <div className="card-excerpt">
-          <RichText content={post.content} emojis={emojis} />
+          <RichText content={post.content} emojis={emojis} mode="plain" />
         </div>
       )}
       <Like

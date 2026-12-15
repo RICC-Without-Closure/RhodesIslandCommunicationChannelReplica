@@ -12,7 +12,11 @@ This file lists behavior replicated against upstream evidence. See [Frozen basel
 - Overflowing text uses a continuous looping marquee. See [`Marquee.tsx`](../../packages/channel-react/src/components/post/Marquee.tsx).
 - Waterfall entry staggers by row and uses different entry handling for downward and upward scrolling. See [`useEntryMotion.ts`](../../packages/channel-react/src/features/feed/useEntryMotion.ts).
 - The page scales against both dimensions of a 1920:1080 design. Mobile portrait rotates 90 degrees; desktop portrait keeps its orientation. Carousel gestures, refresh, and media transitions use logical coordinates after rotation. See [`useDesignScale.ts`](../../apps/replica/src/app/useDesignScale.ts) and [`viewport.ts`](../../packages/channel-react/src/features/viewport.ts).
-- Card likes show names from `likedBy`, with the current user's name first while liked. Names fit within two lines; overflow uses the official count text. See [`Like.tsx`](../../packages/channel-react/src/components/post/Like.tsx). This observation covers the compact card branch, not the detail branch.
+- Card likes show names from `likedBy`, with the current user's name first while liked. Names fit within two lines; overflow uses the official count text. See [`Like.tsx`](../../packages/channel-react/src/components/post/Like.tsx).
+- Feed-card body rich text uses `mode:"plain"` (strips `[c=]`/`**`/`~~`/`[center]`, keeps emoji shortcodes); detail defaults to `rich`. Evidence: `sK` in `index.b5507e.js`.
+- Detail like caption matches official `h7`: full name join, no avatar strip; cyan self name first when liked. See the detail branch of [`Like.tsx`](../../packages/channel-react/src/components/post/Like.tsx).
+- Music card title/description use single-line ellipsis (not Marquee); detail music captions still use Marquee. Evidence: card `ChNYM4` / `RzWPj9`.
+- Detail gallery arrows are unmounted at the ends; the lightbox chrome (including single-image `1/1`) always shows.
 
 Specific differences, reproductions, and progress belong in [GitHub Issues](https://github.com/RICC-Without-Closure/rhodes-island-communication-channel-replica/issues). This file describes the current implementation. Official behavior retained for fidelity is recorded in the [frozen baseline](04-fork-baseline.md#official-behavior-retained-in-this-baseline).
 

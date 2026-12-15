@@ -78,25 +78,29 @@ export function PictureGallery({
           className="detail-gallery-controls"
           data-carousel-gesture-ignore=""
         >
-          <button
-            className="detail-gallery-arrow is-previous"
-            disabled={!enabled || index === 0}
-            aria-label={label("previousImage")}
-            onClick={() => carousel.navigate(index - 1)}
-          >
-            <span />
-          </button>
+          {index > 0 && (
+            <button
+              className="detail-gallery-arrow is-previous"
+              disabled={!enabled}
+              aria-label={label("previousImage")}
+              onClick={() => carousel.navigate(index - 1)}
+            >
+              <span />
+            </button>
+          )}
           <span className="detail-gallery-count" aria-live="polite">
             {label("imagePosition", { current: index + 1, total: assets.length })}
           </span>
-          <button
-            className="detail-gallery-arrow is-next"
-            disabled={!enabled || index >= assets.length - 1}
-            aria-label={label("nextImage")}
-            onClick={() => carousel.navigate(index + 1)}
-          >
-            <span />
-          </button>
+          {index < assets.length - 1 && (
+            <button
+              className="detail-gallery-arrow is-next"
+              disabled={!enabled}
+              aria-label={label("nextImage")}
+              onClick={() => carousel.navigate(index + 1)}
+            >
+              <span />
+            </button>
+          )}
         </div>
       )}
     </div>

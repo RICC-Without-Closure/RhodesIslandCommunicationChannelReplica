@@ -6,8 +6,17 @@ import {
   parseManifest,
   parseEmojis,
   parseRichText,
+  stripRichMarkup,
   formatText,
 } from "@ricc-replica/channel-protocol";
+
+test("stripRichMarkup matches official card plain mode", () => {
+  assert.equal(
+    stripRichMarkup("[c=#0098dc]<仅自身可见>[/c]\n**hi**:CdTc:"),
+    "<仅自身可见>\nhi:CdTc:",
+  );
+  assert.equal(stripRichMarkup("[center]a[/center]~~b~~"), "ab");
+});
 
 test("rich text preserves shortcodes, casing and untrusted text without generating HTML", () => {
   const lines = parseRichText(

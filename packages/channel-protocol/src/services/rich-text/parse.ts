@@ -10,6 +10,18 @@ export interface RichLine {
   tokens: Token[];
 }
 
+/** Official feed-card `mode:"plain"`: strip style tags; emoji shortcodes remain. */
+export function stripRichMarkup(source: string): string {
+  return source
+    .replace(/\r\n/g, "\n")
+    .replace(/\[center\]|\[\/center\]/g, "")
+    .replace(/\[c=#[0-9a-fA-F]{3,6}\]/g, "")
+    .replace(/\[\/c\]/g, "")
+    .replace(/\*\*/g, "")
+    .replace(/~~/g, "")
+    .trim();
+}
+
 export function parseRichText(source: string): RichLine[] {
   let bold = false,
     strike = false,

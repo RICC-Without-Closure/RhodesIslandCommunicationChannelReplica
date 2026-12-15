@@ -1,5 +1,8 @@
 import { Fragment, useState } from "react";
-import { parseRichText } from "@ricc-replica/channel-protocol";
+import {
+  parseRichText,
+  stripRichMarkup,
+} from "@ricc-replica/channel-protocol";
 
 function Emoji({ url, code }: { url?: string; code: string }) {
   const [failed, setFailed] = useState(false);
@@ -17,16 +20,20 @@ function Emoji({ url, code }: { url?: string; code: string }) {
 export function RichText({
   content,
   emojis = {},
+  mode = "rich",
 }: {
   content: string;
   emojis?: Record<string, string>;
+  /** Official feed card uses plain (no color/bold/strike/center). */
+  mode?: "rich" | "plain";
 }) {
-  const lines = parseRichText(content);
+  const rich = mode === "rich";
+  const lines = parseRichText(rich ? content : stripRichMarkup(content));
   return (
     <div className="rich-text">
       {lines.map((line, index) => (
         <Fragment key={index}>
-          <span className={line.centered ? "centered-line" : undefined}>
+          <span className={rich && line.centered ? "centered-line" : undefined}>
             {line.tokens.map((token, i) =>
               token.emoji && emojis[token.emoji] ? (
                 <Emoji
@@ -34,7 +41,7 @@ export function RichText({
                   code={token.emoji}
                   url={emojis[token.emoji]}
                 />
-              ) : (
+              ) : rich ? (
                 <span
                   key={i}
                   style={{
@@ -45,6 +52,8 @@ export function RichText({
                 >
                   {token.text}
                 </span>
+              ) : (
+                <Fragment key={i}>{token.text}</Fragment>
               ),
             )}
           </span>

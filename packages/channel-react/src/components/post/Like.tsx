@@ -60,30 +60,20 @@ export function Like({
         {!detail ? (
           <CompactLike active={active} users={likedBy} totalCount={totalCount} />
         ) : (
+          // Official detail caption (index.b5507e.js h7): full name list, no avatars.
           <>
-            {likedBy.length > 0 && (
-              <span className="liked-users">
-                {likedBy.slice(0, 3).map((user) => (
-                  <img key={user.name} src={user.avatar} alt="" />
-                ))}
-                <span className="liked-names">
-                  {likedBy
-                    .slice(0, 3)
-                    .map((user) => user.name)
-                    .join("、")}
-                  {likedBy.length > 3
-                    ? label("likedOthers", { count: likedBy.length })
-                    : ""}
-                  {label("likedThisSuffix")}
-                </span>
-              </span>
-            )}
             {active ? (
               <>
                 <span className="self-name">{label("selfName")}</span>
-                {label("likedThis")}
+                {likedBy.length > 0
+                  ? `、${likedBy.map((user) => user.name).join("、")}${label("likedThisSuffix")}`
+                  : label("likedThis")}
               </>
-            ) : likedBy.length > 0 ? null : (
+            ) : likedBy.length > 0 ? (
+              `${likedBy.map((user) => user.name).join("、")}${label("likedThisSuffix")}`
+            ) : totalCount > 0 ? (
+              label("likeCountText", { count: totalCount })
+            ) : (
               <span className="like-empty">{label("like")}</span>
             )}
           </>
