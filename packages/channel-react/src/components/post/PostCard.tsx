@@ -69,25 +69,39 @@ export function PostCard({
             className="gallery-badge"
             aria-label={label("imageCount", { count: post.assets.length })}
           >
-            <svg viewBox="0 0 32 32" fill="none">
-              <rect
-                x="8"
-                y="4"
-                width="20"
-                height="20"
-                rx="2"
-                stroke="white"
-                strokeWidth="2"
-              />
-              <rect
-                x="3"
-                y="9"
-                width="20"
-                height="20"
-                rx="2"
-                fill="white"
-                stroke="#555"
-              />
+            {/* Official card multi-image badge (index.b5507e.js sT). */}
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <defs>
+                <clipPath id="clip-back">
+                  <path
+                    d="M0 0h20v20H0V0z M3 4.5a1.5 1.5 0 0 1 1.5-1.5h7a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H4.5a1.5 1.5 0 0 1-1.5-1.5V4.5z"
+                    clipRule="evenodd"
+                  />
+                </clipPath>
+              </defs>
+              <g opacity="0.5">
+                <rect
+                  x="6"
+                  y="6"
+                  width="10"
+                  height="10"
+                  rx="1.5"
+                  stroke="#fff"
+                  strokeWidth="1"
+                  fill="none"
+                  clipPath="url(#clip-back)"
+                />
+                <rect
+                  x="3"
+                  y="3"
+                  width="10"
+                  height="10"
+                  rx="1.5"
+                  stroke="#fff"
+                  strokeWidth="1"
+                  fill="none"
+                />
+              </g>
             </svg>
           </span>
         )}
