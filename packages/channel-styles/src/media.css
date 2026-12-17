@@ -17,7 +17,6 @@
 :where(.ricc-root) .media-load-state img {
   width: calc(3.75 * var(--ricc-unit, 16px));
   height: calc(3.75 * var(--ricc-unit, 16px));
-  animation: media-loading-spin 1s linear infinite;
 }
 :where(.ricc-root) .media .media-error {
   background: #d9d9d9;
@@ -51,17 +50,9 @@
 :where(.ricc-root) .avatar-media > .avatar-image.is-loaded {
   opacity: 1;
 }
-@keyframes media-loading-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   :where(.ricc-root) .media > .media-image,
   :where(.ricc-root) .avatar-media > .avatar-image {
     transition: none;
-  }
-  :where(.ricc-root) .media-load-state img {
-    animation: none;
   }
 }
