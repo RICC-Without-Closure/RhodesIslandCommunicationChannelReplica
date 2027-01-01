@@ -24,7 +24,7 @@ export function RichText({
 }: {
   content: string;
   emojis?: Record<string, string>;
-  /** Official feed card uses plain (no color/bold/strike/center). */
+  /** Detail and current card excerpt use rich; plain remains for callers that strip styles. */
   mode?: "rich" | "plain";
 }) {
   const rich = mode === "rich";
@@ -44,9 +44,16 @@ export function RichText({
               ) : rich ? (
                 <span
                   key={i}
+                  className={
+                    [
+                      token.bold ? "markup-bold" : "",
+                      token.strike ? "markup-strike" : "",
+                      token.color ? "markup-color" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ") || undefined
+                  }
                   style={{
-                    fontWeight: token.bold ? 700 : undefined,
-                    textDecoration: token.strike ? "line-through" : undefined,
                     color: token.color,
                   }}
                 >

@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { channelAssets } from "@ricc-replica/channel-assets";
 import { resolveAsset } from "../../features/assets.ts";
 import type { AssetBase } from "../../features/assets.ts";
 import { useChannel } from "../../context/ChannelContext.tsx";
+import type { CoverLoadStatus } from "./AuthorBackdrop.tsx";
 
 export function Media({
   src,
@@ -11,6 +12,8 @@ export function Media({
   eager = false,
   assetsUrl,
   variant = "image",
+  authorSource = false,
+  onStatusChange,
 }: {
   src?: string;
   alt: string;
@@ -18,23 +21,36 @@ export function Media({
   eager?: boolean;
   assetsUrl?: AssetBase;
   variant?: "image" | "avatar";
+  /** Mark cover image for official author-backdrop sampling. */
+  authorSource?: boolean;
+  onStatusChange?: (status: CoverLoadStatus) => void;
 }) {
   const { label } = useChannel();
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [loaded, setLoaded] = useState(false);
+  const statusCb = useRef(onStatusChange);
+  statusCb.current = onStatusChange;
   const asset = (name: string) => resolveAsset(assetsUrl, name);
+
   useEffect(() => {
     setFailed(false);
     setLoaded(false);
     setAttempt(0);
+    statusCb.current?.("loading");
   }, [src]);
-  if (variant === "avatar")
+
+  useEffect(() => {
+    if (failed) statusCb.current?.("failed");
+    else if (loaded) statusCb.current?.("loaded");
+  }, [failed, loaded]);
+
+  if (variant === "avatar") {
     return (
       <div className={`media avatar-media ${className}`}>
         {assetsUrl && (
           <img
-            className="avatar-fallback"
+            className={`avatar-fallback avatar-fade-fallback${loaded ? " is-hidden" : ""}`}
             src={asset(channelAssets.ui.avatarDefault)}
             alt=""
           />
@@ -42,7 +58,7 @@ export function Media({
         {src && !failed && (
           <img
             key={`${src}-${attempt}`}
-            className={`avatar-image ${loaded ? "is-loaded" : ""}`}
+            className={`avatar-image avatar-fade-image${loaded ? " is-loaded" : ""}`}
             src={src}
             alt={alt}
             loading={eager ? "eager" : "lazy"}
@@ -52,6 +68,7 @@ export function Media({
         )}
       </div>
     );
+  }
   if (!src)
     return (
       <div className={`media placeholder ${className}`} aria-label={alt}></div>
@@ -93,6 +110,8 @@ export function Media({
           src={src}
           alt={alt}
           loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          data-author-source={authorSource ? "" : undefined}
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
         />

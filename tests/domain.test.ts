@@ -10,7 +10,7 @@ import {
   formatText,
 } from "@ricc-replica/channel-protocol";
 
-test("stripRichMarkup matches official card plain mode", () => {
+test("stripRichMarkup strips style tags and keeps emoji shortcodes", () => {
   assert.equal(
     stripRichMarkup("[c=#0098dc]<仅自身可见>[/c]\n**hi**:CdTc:"),
     "<仅自身可见>\nhi:CdTc:",

@@ -6,14 +6,17 @@ This repository uses one fixed WebView snapshot as the replica baseline. Fidelit
 
 | Item | Value |
 | --- | --- |
-| Baseline date | 2026-12-02 |
+| Baseline date | 2027-01-01 |
 | Page | `https://ak-webview.hypergryph.com/page/communication-channel` |
-| Captured at | `2026-12-02T13:16:28.841Z` |
+| Captured at | `2027-01-01T08:18:39.257Z` |
 | WebView asset path | `m114Lb9F2RNzXrZy/communication_channel/` |
-| Main script | `index.b5507e.js` |
-| Main script SHA-256 | `5f21b2ccc0e2becb1afe479a2eac9a24aa3b9c9efadad6fa6db7bed09d7c6fbd` |
-| Main stylesheet | `index.b74254.css` |
-| Main stylesheet SHA-256 | `5ae930d5ac9117c3e3fb6da0f273a826cffb59e5e18b2c14e1266f0bfa15240b` |
+| Main script | `index.3e65bc.js` |
+| Main script SHA-256 | `88055449a7c19584aaea814633c818dc1dceb19e506e1591d9b7c875b4517921` |
+| Main stylesheet | `index.599d21.css` |
+| Main stylesheet SHA-256 | `24fb4a45482014bf3abd3b0516bc7c7000cea3390f4d6947078cba864e8a81f2` |
+| Site archive | `site-20270101T081839Z-19ccd5e1fdc0` (SHA-256 `19ccd5e1fdc0…`) |
+
+Previous frozen era: `2026-12-02` / main script `index.b5507e.js` (`5f21b2cc…`) / stylesheet `index.b74254.css` (`5ae930d5…`). Update inventory: workspace [`docs/replica-baseline-2027-01-01-plan/`](../../../docs/replica-baseline-2027-01-01-plan/README.md).
 
 `@ricc-wc/arknights-emojis-stickers-icons` is pinned to commit `c3c63be58abb3eb8b12e945dae40a028fbec09a2` in [`apps/replica/package.json`](../../apps/replica/package.json).
 
@@ -21,7 +24,7 @@ After an upstream WebView update, record the new page, scripts, and hashes first
 
 ## Official behavior retained in this baseline
 
-These records apply to the `5f21b2cc` capture above. They are not a task list. Check the corresponding official behavior before changing them. Track implementation problems and progress in [GitHub Issues](https://github.com/RICC-Without-Closure/rhodes-island-communication-channel-replica/issues), not a second backlog in the docs.
+Unless noted otherwise, these records apply to the `88055449` capture above. Items carried forward from `5f21b2cc` with no contrary evidence in this capture stay listed; check the official page before changing them. Track implementation problems and progress in [GitHub Issues](https://github.com/RICC-Without-Closure/rhodes-island-communication-channel-replica/issues), not a second backlog in the docs.
 
 ### Four text-cover parameters have no rendering effect
 
@@ -30,7 +33,7 @@ Official normalization and component calls pass `gradientColor`, `maskRange`, `m
 Together with `backgroundUrl` and `coordinateText`, these four fields are records of server-side composition. An official text post ships both a baked `coverUrl` plate image and `coverParams`: `backgroundUrl` is the pre-composition source image, and the four parameters record the compositor inputs (gradient base color, mask range/opacity, background blur). The client only paints the baked image and draws the title on top with `textColor` and `fontSize`; `coordinateText` is preserved by normalization (falling back to `title`) and has no client-side read. Captured values such as the `#23c7c9` gradient or the 94/100 mask describe the rendering recipe, not a client contract.
 
 - Data evidence: official feed captures show `type: "text"` posts carrying both `coverUrl` (finished PNG) and `coverParams.backgroundUrl` (source image) plus the compositor parameters; demo data with `coverUrl` and `backgroundUrl` both `null` renders a plain-color plate.
-- Source: `hR`, `sQ`, and `K` in `index.b5507e.js`. `K` occupies zero-based UTF-16 character offsets `192575–193930` and does not read the four parameters; `coordinateText` is written but never read during normalization.
+- Source: text-cover normalization and SVG component path in `index.3e65bc.js` (and the prior-era `index.b5507e.js`). Finished cover image as base plus client-only `textColor`/`fontSize` still hold for this capture. Do not reuse character offsets from the old main script.
 - Verification: hold the title, background, text color, and font size fixed; switch gradient black/white, mask range 0/100, mask opacity 0/1, and blur 0/100. On 2026-12-04, local offline replay in Chromium/SwiftShader at 1440x1000 with reduced motion produced identical complete cover SVGs.
 - Retain: do not add client-side composition for these fields. This path consumes an already rendered background image; the old missing-layered-composition claim is not implementation evidence. `textColor` and `fontSize` are still applied by the client and are out of this section's scope.
 
@@ -71,6 +74,22 @@ Examples:
 fork/2026-12-02-5f21b2cc/doujin-feed
 fork/2026-12-02-5f21b2cc/layout-experiment
 ```
+
+## Mainline and baseline freezes
+
+`main` always takes the next increment that tracks the **current or next** official WebView. It does not pin a historical official presentation forever.
+
+To freeze one official presentation: after `main` matches that capture’s evidence, **copy `main` as it stands** into a freeze ref named with the baseline date plus the official artifact hash used for the replica (same identity as the table above: the first 8 hex digits of the main-script SHA-256; the site archive hash may be recorded in the baseline table for cross-checks):
+
+```text
+baseline/2026-12-02-5f21b2cc
+```
+
+Working habit:
+
+- **Different freeze refs** preserve how the official page looked in different periods, and the replica tree claimed to match that period. To inspect the baseline before a given date, check out `baseline/<date>-<hash>`.
+- **Multiple commits on `main` within one period** are the replica iteration against **one** WebView capture; those commits need not be moved onto a side branch before the freeze.
+- After a freeze, `main` keeps adding alignment work for the next official change. A new capture does not rewrite the baseline table by itself; update the table when the repository adopts the new era, then cut a new freeze ref.
 
 ## What the main repository accepts
 

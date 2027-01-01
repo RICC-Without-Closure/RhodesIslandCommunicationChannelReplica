@@ -11,6 +11,7 @@ export * from "./components/post/Media.tsx";
 export * from "./components/post/MusicPlayer.tsx";
 export * from "./components/post/PictureGallery.tsx";
 export * from "./components/post/PictureViewer.tsx";
+export * from "./components/post/AuthorBackdrop.tsx";
 export * from "./components/post/PostCard.tsx";
 export * from "./components/post/PostDetail.tsx";
 export * from "./components/post/RichText.tsx";

@@ -1,4 +1,7 @@
+import { useCallback, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import type { Post } from "@ricc-replica/channel-protocol";
+import { stripRichMarkup } from "@ricc-replica/channel-protocol";
 import { channelAssets } from "@ricc-replica/channel-assets";
 import { resolveAsset } from "../../features/assets.ts";
 import type { AssetBase } from "../../features/assets.ts";
@@ -10,6 +13,10 @@ import { Artwork } from "../channel/Artwork.tsx";
 import { useChannel } from "../../context/ChannelContext.tsx";
 import { FluidCover } from "./FluidCover.tsx";
 import { MUSIC_CONTENT_SCALE } from "@ricc-replica/music-webgl";
+import {
+  AuthorBackdrop,
+  type CoverLoadStatus,
+} from "./AuthorBackdrop.tsx";
 
 export interface PostCardProps {
   post: Post;
@@ -19,6 +26,12 @@ export interface PostCardProps {
   index: number;
   onOpen: (post: Post, element: HTMLElement) => void;
   onFavorite: (id: string) => void;
+}
+
+/** Official card excerpt prep in index.3e65bc.js: at most two lines, hide if stripped empty. */
+export function cardExcerptMarkup(content: string): string | null {
+  const twoLines = content.trim().split(/\r?\n/, 2).join("\n");
+  return stripRichMarkup(twoLines).trim() ? twoLines : null;
 }
 
 export function PostCard({
@@ -31,6 +44,16 @@ export function PostCard({
   index,
 }: PostCardProps) {
   const { label } = useChannel();
+  const coverRef = useRef<HTMLDivElement>(null);
+  const [coverStatus, setCoverStatus] = useState<CoverLoadStatus>(
+    post.coverUrl || post.type === "text" ? "loading" : "loaded",
+  );
+  const onCoverStatus = useCallback((status: CoverLoadStatus) => {
+    setCoverStatus(status);
+  }, []);
+  const multiImage = post.type === "pic" && post.assets.length > 1;
+  const excerpt = post.type === "music" ? null : cardExcerptMarkup(post.content);
+
   return (
     <article
       className="post-card"
@@ -50,25 +73,12 @@ export function PostCard({
             : label("musicType")}
       </div>
       <div className="card-cover-area">
-        <div className="card-author">
-          <Media
-            src={post.author.avatar}
-            alt=""
-            className="avatar"
-            eager
-            variant="avatar"
-            assetsUrl={assetsUrl}
-          />
-          <span style={{ color: post.displayParams.authorNameColor }}>
-            {post.author.name}
-          </span>
-        </div>
-        {post.assets.length > 1 && (
+        {multiImage && (
           <span
             className="gallery-badge"
             aria-label={label("imageCount", { count: post.assets.length })}
           >
-            {/* Official card multi-image badge (index.b5507e.js sT). */}
+            {/* Official card multi-image badge (index.3e65bc.js / prior sT). */}
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <defs>
                 <clipPath id="clip-back">
@@ -105,6 +115,7 @@ export function PostCard({
           </span>
         )}
         <div
+          ref={coverRef}
           className="post-cover"
           style={{
             aspectRatio:
@@ -121,6 +132,8 @@ export function PostCard({
               assetsUrl={assetsUrl}
               alt={label("postCover", { author: post.author.name })}
               eager={index < 4}
+              authorSource
+              onStatusChange={onCoverStatus}
             />
           ) : (
             <div className="text-cover">
@@ -156,6 +169,29 @@ export function PostCard({
               : undefined
           }
         />
+        <div
+          className={`card-author${multiImage ? " is-multi" : ""}`}
+          style={
+            {
+              ["--author-name-color"]: post.displayParams.authorNameColor,
+            } as CSSProperties
+          }
+        >
+          <AuthorBackdrop
+            coverRef={coverRef}
+            type={post.type}
+            status={coverStatus}
+          />
+          <Media
+            src={post.author.avatar}
+            alt=""
+            className="avatar"
+            eager
+            variant="avatar"
+            assetsUrl={assetsUrl}
+          />
+          <span>{post.author.name}</span>
+        </div>
       </div>
       {post.type === "music" && (
         <div className="music-caption">
@@ -163,9 +199,9 @@ export function PostCard({
           <p>{post.content}</p>
         </div>
       )}
-      {post.type !== "music" && post.content.trim() && (
+      {excerpt && (
         <div className="card-excerpt">
-          <RichText content={post.content} emojis={emojis} mode="plain" />
+          <RichText content={excerpt} emojis={emojis} mode="rich" />
         </div>
       )}
       <Like

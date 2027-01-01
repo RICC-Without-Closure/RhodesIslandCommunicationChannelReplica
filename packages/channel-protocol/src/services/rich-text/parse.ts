@@ -10,7 +10,7 @@ export interface RichLine {
   tokens: Token[];
 }
 
-/** Official feed-card `mode:"plain"`: strip style tags; emoji shortcodes remain. */
+/** Strip style tags for emptiness checks and plain render; emoji shortcodes remain. */
 export function stripRichMarkup(source: string): string {
   return source
     .replace(/\r\n/g, "\n")
