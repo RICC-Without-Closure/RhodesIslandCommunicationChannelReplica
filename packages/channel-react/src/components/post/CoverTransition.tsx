@@ -1,4 +1,5 @@
 ﻿import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import type { Post } from "@ricc-replica/channel-protocol";
 import type { AssetBase } from "../../features/assets.ts";
 import { TextCover } from "./TextCover.tsx";
@@ -390,8 +391,19 @@ export function CoverTransition({
             transform: `scale(${layout.target.width / layout.origin.width})`,
             transitionDuration: `${fadeMs(post)}ms`,
           }}>
-            <div className="card-author">
-              {post.author.avatar && <img className="avatar" src={post.author.avatar} alt="" />}
+            <div
+              className="card-author"
+              style={
+                {
+                  ["--author-name-color"]: post.displayParams.authorNameColor,
+                } as CSSProperties
+              }
+            >
+              {post.author.avatar && (
+                <span className="avatar">
+                  <img src={post.author.avatar} alt="" />
+                </span>
+              )}
               <span>{post.author.name}</span>
             </div>
           </div>
