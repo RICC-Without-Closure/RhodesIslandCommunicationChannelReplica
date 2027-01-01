@@ -99,10 +99,7 @@ pnpm typecheck
 pnpm lint
 pnpm test
 pnpm check:boundaries
-pnpm test:e2e
 ```
-
-`test:e2e` builds first, then verifies the example's rendering and interaction in Chromium. Browser tests use a controlled feed fixture; `tests/example-public.test.ts` checks the public example JSON and local references.
 
 Shader rendering regression covers 1440px and 390px viewports and uses SwiftShader by default. On Windows you can run a D3D11 check after building; test attachments record the GPU reported by the browser:
 

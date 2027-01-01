@@ -54,4 +54,4 @@
 
 `pnpm build:packages` 使用 TypeScript project references 增量编译。构建信息保存在各包的 `dist/.tsbuildinfo`，未变化的包跳过编译；GLSL 包装模块单独检查，仅在内容变化时写入。`pnpm build:packages --force` 强制重编全部分包。
 
-`pnpm test` 检查 feed 可解析、帖子 id 不重复、相对引用能映射到 `public/` 中真实存在的文件，并检查 `channel-assets` manifest 与包内文件一致。浏览器行为测试使用 `tests/browser/controlledFeedFixture.ts` 提供的受控 feed。fork 可以替换示例文案、图片、头像、音频和目录结构。
+`pnpm test` 检查 feed 可解析、帖子 id 不重复、相对引用能映射到 `public/` 中真实存在的文件，并检查 `channel-assets` manifest 与包内文件一致。fork 可以替换示例文案、图片、头像、音频和目录结构。

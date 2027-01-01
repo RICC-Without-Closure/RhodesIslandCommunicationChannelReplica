@@ -54,4 +54,4 @@ Downstream projects may modify this example or write their own host under the sa
 
 `pnpm build:packages` uses TypeScript project references for incremental compilation. Each package keeps build information in `dist/.tsbuildinfo`; unchanged packages skip compilation. GLSL wrappers are checked separately and written only when their content changes. Use `pnpm build:packages --force` to rebuild every package.
 
-`pnpm test` checks that the feed parses, post ids are unique, relative references map to real files under `public/`, and the `channel-assets` manifest matches the package files. Browser behavior tests use the controlled feed in `tests/browser/controlledFeedFixture.ts`. Forks may replace the example text, images, avatars, audio, and directory layout.
+`pnpm test` checks that the feed parses, post ids are unique, relative references map to real files under `public/`, and the `channel-assets` manifest matches the package files. Forks may replace the example text, images, avatars, audio, and directory layout.

@@ -99,10 +99,7 @@ pnpm typecheck
 pnpm lint
 pnpm test
 pnpm check:boundaries
-pnpm test:e2e
 ```
-
-`test:e2e` 先构建再用 Chromium 验证组装例子的渲染和交互。浏览器行为测试使用受控 feed fixture；`tests/example-public.test.ts` 检查公开示例 JSON 和本地引用。
 
 Shader 渲染回归覆盖 1440px 与 390px 视口，默认使用 SwiftShader。Windows 上可在构建后运行 D3D11 检查，测试附件记录浏览器实际报告的 GPU：
 

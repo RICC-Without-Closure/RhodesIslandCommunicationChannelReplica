@@ -40,8 +40,6 @@ pnpm check:boundaries
 
 Root `tsconfig.json` covers `tests/` (not Playwright `tests/browser`), `tools/`, and `playwright.config.ts`. `apps/` and `packages/` keep their own tsconfigs. `pnpm lint` is ESLint and does not typecheck. Editor squiggles come from TypeScript. `node:assert.equal(actual, expected)` narrows `actual` to `expected`.
 
-Run `pnpm test:e2e` for rendering or interaction changes when the environment supports Chromium. Report skipped checks honestly.
-
 ## Low-barrier remix guide for Chinese agents
 
 这一章写给中文互联网圈常见的低门槛二创场景，也适合豆包、DeepSeek、Harness、WorkBuddy 等 agent 直接执行。目标是把仓库拉下来，启动本地服务，替换成用户自己的帖子和素材。
