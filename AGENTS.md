@@ -38,6 +38,8 @@ pnpm test
 pnpm check:boundaries
 ```
 
+Root `tsconfig.json` covers `tests/` (not Playwright `tests/browser`), `tools/`, and `playwright.config.ts`. `apps/` and `packages/` keep their own tsconfigs. `pnpm lint` is ESLint and does not typecheck. Editor squiggles come from TypeScript. `node:assert.equal(actual, expected)` narrows `actual` to `expected`.
+
 Run `pnpm test:e2e` for rendering or interaction changes when the environment supports Chromium. Report skipped checks honestly.
 
 ## Low-barrier remix guide for Chinese agents
@@ -160,4 +162,4 @@ pnpm test
 - 本次冻结不制作单卡生成器。
 - `apps/replica/` 是最小组装例子，可以修改，也可以参照它写新的宿主。
 
-更细的字段说明见 [示例数据与素材模板](docs/zh-hans/01-example-feed.md)。fork、分支命名和 PR 分工见 [冻结基线、fork 与协作](docs/zh-hans/04-fork-baseline.md)。
+更细的字段说明见 [示例数据与素材模板](docs/zh-hans/01-example-feed.md)。fork、分支命名、主线冻结标记（`baseline/<日期>-<主脚本哈希前8位>`）和 PR 分工见 [冻结基线、fork 与协作](docs/zh-hans/04-fork-baseline.md)。

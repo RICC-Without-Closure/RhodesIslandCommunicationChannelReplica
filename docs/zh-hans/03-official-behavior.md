@@ -13,10 +13,11 @@
 - 瀑布流入场按行错峰，向下滚动和向上滚动使用不同入场处理。实现见 [`useEntryMotion.ts`](../../packages/channel-react/src/features/feed/useEntryMotion.ts)。
 - 页面按 1920:1080 的宽高约束缩放；移动端竖屏旋转 90 度，桌面竖屏保持原方向。旋转后的轮播、刷新和媒体过渡按逻辑坐标工作。实现见 [`useDesignScale.ts`](../../apps/replica/src/app/useDesignScale.ts) 和 [`viewport.ts`](../../packages/channel-react/src/features/viewport.ts)。
 - 卡片点赞区显示 `likedBy` 姓名，点赞后把本人名称放在最前；按两行可用空间缩减姓名，放不下时显示计数。实现见 [`Like.tsx`](../../packages/channel-react/src/components/post/Like.tsx)。
-- 信息流卡片正文使用富文本 `mode:"plain"`（剥除 `[c=]`/`**`/`~~`/`[center]`，保留表情短码）；详情默认 `rich`。依据 `index.b5507e.js` 的 `sK`。
+- 信息流卡片摘要（`88055449`）：非音乐帖取 `content` 去首尾空白后至多两行（`split(/\r?\n/, 2)`）；剥除标记后若无可见文本则不渲染摘要。渲染走富文本默认 `rich`（`s4`，class `BmIMGe`），不再使用旧基线 `sK`+`mode:"plain"`，也不再写 `data-ellipsize`。CSS 对 `>br` 隐藏、对 `>span` 行钳。详情默认仍为 `rich`。
 - 详情点赞文案对齐官方 `h7`：全量姓名拼接、无头像墙；本人点赞时青色自名前置。实现见 [`Like.tsx`](../../packages/channel-react/src/components/post/Like.tsx) 的 detail 分支。
 - 音乐卡片标题/描述为单行 ellipsis（非 Marquee）；详情音乐说明仍用 Marquee。依据卡片 `ChNYM4` / `RzWPj9`。
 - 详情多图箭头在端点不挂载；Lightbox 底栏（含单图 `1/1`）始终显示。
+- 封面作者角标（`88055449`）：`sbui9L` 几何与半透明 `:before`；`canvas[data-author-backdrop]` 从封面 `img[data-author-source]`（或文字封面 SVG image）采样模糊铺底；多图卡附加 `_X4slz` 宽度约束。
 
 具体差异、复现和处理进度统一放在 [GitHub Issues](https://github.com/RICC-Without-Closure/rhodes-island-communication-channel-replica/issues)。本文件记录当前实现，基线中需要保留的官方行为见[冻结基线](04-fork-baseline.md#本基线保留的官方行为)。
 
